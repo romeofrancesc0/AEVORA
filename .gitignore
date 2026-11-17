@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.xcscmblueprint
+
+# Personal AI preferences (not shared)
+CLAUDE.local.md
+
+# Local configuration and secrets (never commit)
+*.local.swift
+Secrets*

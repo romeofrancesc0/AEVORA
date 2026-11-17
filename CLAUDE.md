@@ -1,0 +1,160 @@
+# AEVORA
+
+AEVORA is a tourist app for iOS, built as a university project (graded at the exam, including the commit history).
+The team is **Francesco** and **Marko**. This file is the single source of project rules for both of them and for any AI coding agent working in this repository.
+
+> Personal preferences (tone, language of explanations, etc.) do **not** belong here. Keep them in `CLAUDE.local.md`, which is ignored by git.
+
+## 1. What the app is
+
+A tourist app with a bottom tab bar. Each tab has one specific function:
+
+| Tab | Purpose | Owner |
+|---|---|---|
+| **Map** | Map of the city, starts on Plaza de España, Las Palmas de Gran Canaria. Has a **search bar at the top** to search for places | Francesco |
+| **Collection** | The user's collections (function still to be defined) | Marko |
+| **Assistant** | AI assistant for tourists | Francesco |
+| **Profile** | User profile and app settings (including language) | Marko |
+
+Tab order in the bar: Map, Collection, Assistant, Profile. There is no separate Search tab: searching happens through the search bar on the Map tab.
+
+Current state: the project skeleton exists. Map shows a real Apple Maps view with a marker on Plaza de España and a search bar at the top (the bar only collects the text for now; the actual place search is not implemented yet). Collection, Assistant and Profile are "Coming soon" placeholders.
+
+## 2. Technology
+
+- **Swift and SwiftUI only.** No other languages or stacks inside the app.
+- Minimum iOS 17.0, iPhone only.
+- Xcode 27 or newer.
+- **No third-party packages** (no Swift Package dependencies) unless Francesco and Marko both agree first.
+- Apple frameworks (MapKit, CoreLocation, ...) are fine.
+
+### The one exception: the AI assistant backend
+
+The assistant runs **locally on Francesco's desktop PC in Palermo (Italy)**: an NVIDIA RTX 5070 with 12 GB of VRAM. This avoids paying for a server. The model must be fast and good at online search; the exact model is not chosen yet. The iOS app talks to that PC over the network.
+
+Rules for this exception:
+- The **app side stays 100% Swift**. Only the model runtime on the PC may use other tools.
+- Everything that talks to the PC lives in **one place** in the app (`Services/Assistant`). The rest of the app must not know where or how the assistant runs.
+- The PC-side code is **not part of the app target** and is not added to this repository without a decision from both of us.
+- **No addresses, tokens, keys or passwords in the repository.** Connection settings live in a local file that git ignores, plus an example file without real values.
+- The PC is exposed to the internet, so every request must be authenticated. Never rely on the address being secret.
+- The PC can be off or unreachable. The app must handle this with a clear message and must never freeze or crash.
+
+## 3. Architecture: MVVM
+
+- **View**: SwiftUI only. No business logic, no networking.
+- **ViewModel**: `@MainActor @Observable final class`, one per screen or tab. Holds state and logic.
+- **Model**: plain `struct`s.
+- **Service**: networking, location, search, assistant client. Injected into ViewModels through a protocol so it can be replaced in tests and previews.
+- A View never calls a Service directly.
+
+Folder layout (the repository root is the `AEVORA` folder):
+
+```
+AEVORA/                     <- repository root
+├── CLAUDE.md
+├── .gitignore
+├── AEVORA.xcodeproj
+└── AEVORA/                 <- source code
+    ├── AEVORAApp.swift
+    ├── Views/              <- one folder per tab: Map, Collection, Assistant, Profile
+    ├── ViewModels/
+    ├── Models/             <- created when first needed
+    └── Services/           <- created when first needed
+```
+
+Do not create folders or layers ahead of need.
+
+## 4. Languages (localization)
+
+- The app is **in English** by default.
+- The user can change the language **in the app settings** (inside the Profile tab) to: **Italian, French, Croatian, German, Spanish**.
+- Supported language codes: `en` (base), `it`, `fr`, `hr`, `de`, `es`.
+- Never hardcode user-visible text. Use a **String Catalog** (`Localizable.xcstrings`) and SwiftUI localized strings.
+- A feature is not finished until **every new string is translated into all five languages**.
+- Code, identifiers, comments and commit messages are in English.
+
+## 5. Git workflow
+
+### Branches
+
+- `main` always builds and runs. **Nobody commits directly to `main`.**
+- One branch per piece of work, short-lived. Naming: `<type>/<area>-<short-description>` in lowercase with hyphens.
+  - `feature/map-user-location`
+  - `feature/assistant-chat-screen`
+  - `fix/map-search-empty-results`
+  - `chore/localization-setup`
+- Ownership: Francesco works on **Map** (including its search bar) and **Assistant**, Marko works on **Collection** and **Profile**. Each can have several branches at once.
+- Changes to shared files (`RootTabView.swift`, `AEVORAApp.swift`, the Xcode project, the String Catalog structure) go in their own small branch and are announced to the other person.
+- Do not change the other person's area without asking.
+- Merge into `main` through a **pull request reviewed by the other person**. Update your branch from `main` before opening it.
+
+### Commit messages
+
+Every commit message is in **English** and follows this structure:
+
+```
+<type>(<scope>): <summary>
+
+<body: optional, explains what and why>
+```
+
+- **type**: `feat`, `fix`, `refactor`, `style`, `docs`, `test`, `build`, `chore`
+- **scope**: `map`, `collection`, `assistant`, `profile`, `app`, `i18n`, `project`
+- **summary**: imperative mood, lowercase, no final period, **72 characters or fewer** (`add`, not `added`)
+- **body**: optional, separated by a blank line, wrapped at about 72 characters
+- One commit = one logical change. The history is graded, so keep commits small and readable.
+
+Examples:
+
+```
+feat(map): center the camera on Plaza de España
+fix(map): show an empty state when a place search has no results
+chore(project): add the git ignore file
+```
+
+### Approval rule for AI agents (mandatory)
+
+An AI agent **must never commit or push on its own.**
+
+1. Before **every commit**, show the full proposed commit message and the list of files, then **wait for an explicit yes**.
+2. Before **every push**, ask again and **wait for an explicit yes**. A yes to the commit is not a yes to the push.
+3. Never run `git init`, `push --force`, `reset --hard`, or delete a branch without being explicitly asked.
+4. Never commit secrets, build output or files ignored by `.gitignore`.
+
+## 6. Working style (for humans and AI agents)
+
+- Work in **small steps**, one logical change at a time. Do not build features ahead of what was asked.
+- Prefer the simplest thing that works. No abstractions "for later".
+- Before adding a dependency, a new folder structure or a new tool, **ask**.
+- Follow the existing code style. Keep Views small. Add a `#Preview` for every View.
+- `AEVORA.xcodeproj` uses a synchronized folder: new files placed in `AEVORA/` are picked up automatically. **Do not edit `project.pbxproj` by hand**; change project settings in Xcode.
+
+## 7. Build, run, and "done"
+
+Build from the command line:
+
+```bash
+xcodebuild -project AEVORA.xcodeproj -scheme AEVORA -destination 'generic/platform=iOS Simulator' build
+```
+
+Or press Run in Xcode on any iPhone simulator.
+
+A change is **done** only when:
+- it builds with no new warnings,
+- it has been run in the simulator and checked by eye,
+- all new user-visible strings are localized in the five languages,
+- it contains no secrets and no unrelated changes.
+
+## 8. Privacy and security
+
+- Location is requested only **when the app is in use**, with a clear explanation text. Ask for the permission only when a feature needs it.
+- Never log personal data or location.
+- Secrets never go in the repository (see the assistant section).
+
+## 9. Do not
+
+- Add other languages, frameworks or stacks to the app.
+- Change the architecture or rename the four tabs without both of us agreeing.
+- Rewrite or reformat the other person's files.
+- Commit generated files (`DerivedData`, `xcuserdata`, `.DS_Store`).
