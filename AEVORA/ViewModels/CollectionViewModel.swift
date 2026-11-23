@@ -104,6 +104,10 @@ final class CollectionViewModel {
         collections.first { $0.id == id }
     }
 
+    func place(id placeID: String, in collectionID: UUID) -> SavedPlace? {
+        collection(id: collectionID)?.places.first { $0.id == placeID }
+    }
+
     /// The cover photo of a collection, or nil when it has none.
     func coverImage(of collection: PlaceCollection) -> UIImage? {
         collection.coverFileName.flatMap { coverStore.load(fileName: $0) }
