@@ -11,8 +11,8 @@ A tourist app with a bottom tab bar. Each tab has one specific function:
 
 | Tab | Purpose | Owner |
 |---|---|---|
-| **Map** | Map of the city, starts on Plaza de España, Las Palmas de Gran Canaria. Has a **search bar at the top** to search for places | Francesco |
-| **Collection** | The user's collections (function still to be defined) | Marko |
+| **Map** | Map of the city, starts on Plaza de España, Las Palmas de Gran Canaria. Has a **search bar at the top** to search for places | Marko |
+| **Collection** | The user's collections (function still to be defined) | Francesco |
 | **Assistant** | AI assistant for tourists | Francesco |
 | **Profile** | User profile and app settings (including language) | Marko |
 
@@ -79,13 +79,13 @@ Do not create folders or layers ahead of need.
 ### Branches
 
 - `main` always builds and runs. **Nobody commits directly to `main`.**
-- One branch per piece of work, short-lived. Naming: `<type>/<area>-<short-description>` in lowercase with hyphens.
-  - `feature/map-user-location`
-  - `feature/assistant-chat-screen`
-  - `fix/map-search-empty-results`
-  - `chore/localization-setup`
-- Ownership: Francesco works on **Map** (including its search bar) and **Assistant**, Marko works on **Collection** and **Profile**. Each can have several branches at once.
-- Changes to shared files (`RootTabView.swift`, `AEVORAApp.swift`, the Xcode project, the String Catalog structure) go in their own small branch and are announced to the other person.
+- One branch per piece of work, short-lived. Names are lowercase with hyphens:
+  - `section/<name>` for work on a section: `section/map`, `section/collection`, `section/assistant`, `section/profile`
+  - `section/<name>-<topic>` for a smaller, separate piece of work inside a section, for example `section/profile-language-settings`
+  - `shared/<topic>` for files that belong to both of us (tab bar, app entry point, project settings, shared models), for example `shared/localization-setup`
+  - `fix/<section>-<topic>` for bug fixes, for example `fix/map-search-empty-results`
+- Ownership: Francesco works on **Collection** and **Assistant**, Marko works on **Map** (including its search bar) and **Profile**. Each can have several branches at once.
+- Changes to shared files (`RootTabView.swift`, `AEVORAApp.swift`, the Xcode project, the String Catalog structure) go in their own small `shared/...` branch and are announced to the other person.
 - Do not change the other person's area without asking.
 - Merge into `main` through a **pull request reviewed by the other person**. Update your branch from `main` before opening it.
 
@@ -104,6 +104,7 @@ Every commit message is in **English** and follows this structure:
 - **summary**: imperative mood, lowercase, no final period, **72 characters or fewer** (`add`, not `added`)
 - **body**: optional, separated by a blank line, wrapped at about 72 characters
 - One commit = one logical change. The history is graded, so keep commits small and readable.
+- **Fixed rule, always: never add `Co-Authored-By` lines, or any other AI attribution, to a commit message.** This applies to everyone, including AI agents, with no exceptions and whatever default a tool may have. A commit carries only the name of the person who made it.
 
 Examples:
 
@@ -121,6 +122,7 @@ An AI agent **must never commit or push on its own.**
 2. Before **every push**, ask again and **wait for an explicit yes**. A yes to the commit is not a yes to the push.
 3. Never run `git init`, `push --force`, `reset --hard`, or delete a branch without being explicitly asked.
 4. Never commit secrets, build output or files ignored by `.gitignore`.
+5. Never add `Co-Authored-By` lines or any other AI attribution to a commit message (fixed rule, see "Commit messages").
 
 ## 6. Working style (for humans and AI agents)
 
