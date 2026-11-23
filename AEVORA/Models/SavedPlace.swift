@@ -1,3 +1,4 @@
+import CoreLocation
 import Foundation
 
 /// A place saved inside a collection.
@@ -14,6 +15,20 @@ struct SavedPlace: Identifiable, Codable, Hashable {
     var longitude: Double
     /// When the place was added to the collection.
     var addedAt: Date = .now
+
+    var coordinate: CLLocationCoordinate2D {
+        CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
+    }
+
+    /// Link that opens the place in Apple Maps.
+    var mapsURL: URL? {
+        var components = URLComponents(string: "https://maps.apple.com/")
+        components?.queryItems = [
+            URLQueryItem(name: "ll", value: "\(latitude),\(longitude)"),
+            URLQueryItem(name: "q", value: name),
+        ]
+        return components?.url
+    }
 
     /// True when `query` appears in the name or in the address (ignoring case and accents).
     func matches(_ query: String) -> Bool {
