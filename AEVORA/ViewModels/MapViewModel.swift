@@ -30,6 +30,9 @@ final class MapViewModel {
 
     private(set) var searchState: SearchState = .idle
 
+    /// The found place the user tapped. Its details are shown in a sheet.
+    var selectedPlace: Place?
+
     /// The part of the map the user is looking at. Searches look for places here.
     private var visibleRegion = MapViewModel.startRegion
     private var searchTask: Task<Void, Never>?
@@ -66,6 +69,7 @@ final class MapViewModel {
 
         // A new search replaces the one still running.
         searchTask?.cancel()
+        selectedPlace = nil
         searchState = .loading
 
         searchTask = Task {
@@ -98,6 +102,7 @@ final class MapViewModel {
     private func clearSearch() {
         searchTask?.cancel()
         searchTask = nil
+        selectedPlace = nil
         searchState = .idle
     }
 }

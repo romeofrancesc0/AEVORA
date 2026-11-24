@@ -13,12 +13,13 @@ struct MapView: View {
     }
 
     var body: some View {
-        Map(position: $viewModel.cameraPosition) {
+        Map(position: $viewModel.cameraPosition, selection: $viewModel.selectedPlace) {
             Marker("Plaza de España", coordinate: MapViewModel.startCoordinate)
 
             ForEach(viewModel.places) { place in
                 Marker(place.name, systemImage: "mappin", coordinate: place.coordinate)
                     .tint(.red)
+                    .tag(place)
             }
         }
         .mapControls {
@@ -35,6 +36,12 @@ struct MapView: View {
                 SearchStatusView(state: viewModel.searchState)
             }
         }
+        .sheet(item: $viewModel.selectedPlace) { place in
+            PlaceDetailsSheet(place: place)
+                .presentationDetents([.fraction(0.25), .medium])
+                // Keep the map usable while the sheet is small, so another marker can be tapped.
+                .presentationBackgroundInteraction(.enabled(upThrough: .medium))
+        }
     }
 }
 
@@ -46,6 +53,12 @@ struct MapView: View {
     let viewModel = MapViewModel(searcher: PreviewPlaceSearcher())
     viewModel.searchText = "Museum"
     viewModel.submitSearch()
+    return MapView(viewModel: viewModel)
+}
+
+#Preview("Place details") {
+    let viewModel = MapViewModel(searcher: PreviewPlaceSearcher())
+    viewModel.selectedPlace = PreviewPlaceSearcher.samplePlaces[0]
     return MapView(viewModel: viewModel)
 }
 
