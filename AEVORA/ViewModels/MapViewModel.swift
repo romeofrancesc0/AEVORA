@@ -41,8 +41,8 @@ final class MapViewModel {
         longitudinalMeters: 1500
     )
 
-    /// Smallest space kept around the results, in map points (about one kilometre here).
-    private static let minimumMargin: Double = 1000
+    /// Smallest space kept around the results, in metres.
+    private static let minimumMarginInMeters: Double = 1000
 
     init(searcher: PlaceSearching = MapKitPlaceSearcher()) {
         self.searcher = searcher
@@ -90,8 +90,11 @@ final class MapViewModel {
         let area = places
             .map { MKMapRect(origin: MKMapPoint($0.coordinate), size: MKMapSize()) }
             .reduce(MKMapRect.null) { $0.union($1) }
+        // Map points are not metres: how many points make a metre depends on the latitude.
+        let latitude = MKMapPoint(x: area.midX, y: area.midY).coordinate.latitude
+        let minimumMargin = MKMapPointsPerMeterAtLatitude(latitude) * MapViewModel.minimumMarginInMeters
         // Leave room around the markers, and do not zoom in too close on a single place.
-        let margin = max(max(area.width, area.height) * 0.2, MapViewModel.minimumMargin)
+        let margin = max(max(area.width, area.height) * 0.2, minimumMargin)
         cameraPosition = .rect(area.insetBy(dx: -margin, dy: -margin))
     }
 
