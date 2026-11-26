@@ -1,16 +1,26 @@
 /// Settings kept only in memory, used by previews and tests.
 final class PreviewSettingsStore: SettingsStoring {
-    private var savedAppearance: AppAppearance
+    private var savedMode: AppearanceMode
+    private var savedTheme: AppTheme
 
-    init(appearance: AppAppearance = .system) {
-        savedAppearance = appearance
+    init(mode: AppearanceMode = .system, theme: AppTheme = UserDefaultsSettingsStore.defaultTheme) {
+        savedMode = mode
+        savedTheme = theme
     }
 
-    func appearance() -> AppAppearance {
-        savedAppearance
+    func appearanceMode() -> AppearanceMode {
+        savedMode
     }
 
-    func setAppearance(_ appearance: AppAppearance) {
-        savedAppearance = appearance
+    func setAppearanceMode(_ mode: AppearanceMode) {
+        savedMode = mode
+    }
+
+    func theme() -> AppTheme {
+        savedTheme
+    }
+
+    func setTheme(_ theme: AppTheme) {
+        savedTheme = theme
     }
 }

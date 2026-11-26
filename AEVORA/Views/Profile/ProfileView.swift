@@ -14,7 +14,7 @@ struct ProfileView: View {
                         SettingsRowLabel(
                             title: "Appearance",
                             systemImage: "circle.lefthalf.filled",
-                            value: Text(viewModel.appearance.title)
+                            value: Text("\(Text(viewModel.appearanceMode.title)) · \(Text(viewModel.theme.title))")
                         )
                     }
                 }

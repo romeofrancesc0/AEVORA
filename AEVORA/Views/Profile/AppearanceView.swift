@@ -1,20 +1,24 @@
 import SwiftUI
 
-/// Lets the user choose how the app looks. The choice is saved right away.
+/// Lets the user choose the mode and the color theme. Each choice is saved right away.
 struct AppearanceView: View {
     let viewModel: ProfileViewModel
 
     var body: some View {
         List {
-            Section {
-                ForEach(AppAppearance.standardModes) { option in
-                    optionRow(option)
+            Section("Mode") {
+                ForEach(AppearanceMode.allCases) { mode in
+                    optionRow(mode.title, isSelected: mode == viewModel.appearanceMode) {
+                        viewModel.selectAppearanceMode(mode)
+                    }
                 }
             }
 
-            Section {
-                ForEach(AppAppearance.palettes) { option in
-                    optionRow(option)
+            Section("Theme") {
+                ForEach(AppTheme.allCases) { theme in
+                    optionRow(theme.title, isSelected: theme == viewModel.theme) {
+                        viewModel.selectTheme(theme)
+                    }
                 }
             }
         }
@@ -22,14 +26,14 @@ struct AppearanceView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    private func optionRow(_ option: AppAppearance) -> some View {
-        let isSelected = option == viewModel.appearance
-
-        return Button {
-            viewModel.selectAppearance(option)
-        } label: {
+    private func optionRow(
+        _ title: LocalizedStringResource,
+        isSelected: Bool,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
             HStack {
-                Text(option.title)
+                Text(title)
                 Spacer()
                 if isSelected {
                     Image(systemName: "checkmark")
@@ -52,7 +56,7 @@ struct AppearanceView: View {
 
 #Preview("Dark") {
     NavigationStack {
-        AppearanceView(viewModel: ProfileViewModel(settings: PreviewSettingsStore(appearance: .dark)))
+        AppearanceView(viewModel: ProfileViewModel(settings: PreviewSettingsStore(mode: .dark, theme: .volcano)))
     }
     .preferredColorScheme(.dark)
 }
