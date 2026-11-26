@@ -15,6 +15,7 @@ struct MapView: View {
     var body: some View {
         Map(position: $viewModel.cameraPosition, selection: $viewModel.selectedPlace) {
             Marker("Plaza de España", coordinate: MapViewModel.startCoordinate)
+                .tag(MapViewModel.startPlace)
 
             ForEach(viewModel.places) { place in
                 Marker(place.name, systemImage: "mappin", coordinate: place.coordinate)

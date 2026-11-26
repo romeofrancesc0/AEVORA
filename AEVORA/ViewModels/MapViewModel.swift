@@ -17,6 +17,14 @@ final class MapViewModel {
     /// Plaza de España, Las Palmas de Gran Canaria.
     static let startCoordinate = CLLocationCoordinate2D(latitude: 28.13447, longitude: -15.43509)
 
+    /// The start point as a place, so its marker opens the details sheet like a search result.
+    static let startPlace = Place(
+        name: "Plaza de España",
+        address: "Plaza de España, Las Palmas de Gran Canaria",
+        latitude: startCoordinate.latitude,
+        longitude: startCoordinate.longitude
+    )
+
     /// Text typed in the search bar. Clearing it also clears the results.
     var searchText = "" {
         didSet {
