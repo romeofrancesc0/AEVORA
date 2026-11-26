@@ -17,6 +17,14 @@ final class MapViewModel {
     /// Plaza de España, Las Palmas de Gran Canaria.
     static let startCoordinate = CLLocationCoordinate2D(latitude: 28.13447, longitude: -15.43509)
 
+    /// The start point as a place, so its marker opens the details sheet like a search result.
+    static let startPlace = Place(
+        name: "Plaza de España",
+        address: "Plaza de España, Las Palmas de Gran Canaria",
+        latitude: startCoordinate.latitude,
+        longitude: startCoordinate.longitude
+    )
+
     /// Text typed in the search bar. Clearing it also clears the results.
     var searchText = "" {
         didSet {
@@ -29,6 +37,9 @@ final class MapViewModel {
     var cameraPosition: MapCameraPosition = .region(MapViewModel.startRegion)
 
     private(set) var searchState: SearchState = .idle
+
+    /// The found place the user tapped. Its details are shown in a sheet.
+    var selectedPlace: Place?
 
     /// The part of the map the user is looking at. Searches look for places here.
     private var visibleRegion = MapViewModel.startRegion
@@ -66,6 +77,7 @@ final class MapViewModel {
 
         // A new search replaces the one still running.
         searchTask?.cancel()
+        selectedPlace = nil
         searchState = .loading
 
         searchTask = Task {
@@ -101,6 +113,7 @@ final class MapViewModel {
     private func clearSearch() {
         searchTask?.cancel()
         searchTask = nil
+        selectedPlace = nil
         searchState = .idle
     }
 }
