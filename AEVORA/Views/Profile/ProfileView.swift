@@ -8,7 +8,15 @@ struct ProfileView: View {
             List {
                 Section("Settings") {
                     SettingsRow(title: "Language", systemImage: "globe", value: Text(viewModel.languageName))
-                    SettingsRow(title: "Appearance", systemImage: "circle.lefthalf.filled", value: Text(viewModel.appearanceName))
+                    NavigationLink {
+                        AppearanceView(viewModel: viewModel)
+                    } label: {
+                        SettingsRowLabel(
+                            title: "Appearance",
+                            systemImage: "circle.lefthalf.filled",
+                            value: Text(viewModel.appearance.title)
+                        )
+                    }
                 }
 
                 Section("About") {
