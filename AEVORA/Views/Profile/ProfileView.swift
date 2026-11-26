@@ -12,7 +12,11 @@ struct ProfileView: View {
                 }
 
                 Section("About") {
-                    SettingsRow(title: "About AEVORA", systemImage: "info.circle")
+                    NavigationLink {
+                        AboutView()
+                    } label: {
+                        Label("About AEVORA", systemImage: "info.circle")
+                    }
                     SettingsRow(title: "Privacy Policy", systemImage: "hand.raised")
                 }
             }
