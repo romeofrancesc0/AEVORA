@@ -17,6 +17,14 @@ final class MapViewModel {
     /// Plaza de España, Las Palmas de Gran Canaria.
     static let startCoordinate = CLLocationCoordinate2D(latitude: 28.13447, longitude: -15.43509)
 
+    /// The start point as a place, so its marker opens the details sheet like a search result.
+    static let startPlace = Place(
+        name: "Plaza de España",
+        address: "Plaza de España, Las Palmas de Gran Canaria",
+        latitude: startCoordinate.latitude,
+        longitude: startCoordinate.longitude
+    )
+
     /// Text typed in the search bar. Clearing it also clears the results.
     var searchText = "" {
         didSet {
@@ -30,6 +38,9 @@ final class MapViewModel {
 
     private(set) var searchState: SearchState = .idle
 
+    /// The found place the user tapped. Its details are shown in a sheet.
+    var selectedPlace: Place?
+
     /// The part of the map the user is looking at. Searches look for places here.
     private var visibleRegion = MapViewModel.startRegion
     private var searchTask: Task<Void, Never>?
@@ -41,8 +52,8 @@ final class MapViewModel {
         longitudinalMeters: 1500
     )
 
-    /// Smallest space kept around the results, in map points (about one kilometre here).
-    private static let minimumMargin: Double = 1000
+    /// Smallest space kept around the results, in metres.
+    private static let minimumMarginInMeters: Double = 1000
 
     init(searcher: PlaceSearching = MapKitPlaceSearcher()) {
         self.searcher = searcher
@@ -66,6 +77,7 @@ final class MapViewModel {
 
         // A new search replaces the one still running.
         searchTask?.cancel()
+        selectedPlace = nil
         searchState = .loading
 
         searchTask = Task {
@@ -90,14 +102,18 @@ final class MapViewModel {
         let area = places
             .map { MKMapRect(origin: MKMapPoint($0.coordinate), size: MKMapSize()) }
             .reduce(MKMapRect.null) { $0.union($1) }
+        // Map points are not metres: how many points make a metre depends on the latitude.
+        let latitude = MKMapPoint(x: area.midX, y: area.midY).coordinate.latitude
+        let minimumMargin = MKMapPointsPerMeterAtLatitude(latitude) * MapViewModel.minimumMarginInMeters
         // Leave room around the markers, and do not zoom in too close on a single place.
-        let margin = max(max(area.width, area.height) * 0.2, MapViewModel.minimumMargin)
+        let margin = max(max(area.width, area.height) * 0.2, minimumMargin)
         cameraPosition = .rect(area.insetBy(dx: -margin, dy: -margin))
     }
 
     private func clearSearch() {
         searchTask?.cancel()
         searchTask = nil
+        selectedPlace = nil
         searchState = .idle
     }
 }
