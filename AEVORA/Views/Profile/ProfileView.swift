@@ -17,7 +17,11 @@ struct ProfileView: View {
                     } label: {
                         Label("About AEVORA", systemImage: "info.circle")
                     }
-                    SettingsRow(title: "Privacy Policy", systemImage: "hand.raised")
+                    NavigationLink {
+                        PrivacyPolicyView()
+                    } label: {
+                        Label("Privacy Policy", systemImage: "hand.raised")
+                    }
                 }
             }
             .navigationTitle("Profile")
