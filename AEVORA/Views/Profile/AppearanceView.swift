@@ -8,7 +8,7 @@ struct AppearanceView: View {
         List {
             Section("Mode") {
                 ForEach(AppearanceMode.allCases) { mode in
-                    optionRow(mode.title, isSelected: mode == viewModel.appearanceMode) {
+                    CheckmarkRow(title: Text(mode.title), isSelected: mode == viewModel.appearanceMode) {
                         viewModel.selectAppearanceMode(mode)
                     }
                 }
@@ -16,7 +16,7 @@ struct AppearanceView: View {
 
             Section("Theme") {
                 ForEach(AppTheme.allCases) { theme in
-                    optionRow(theme.title, isSelected: theme == viewModel.theme) {
+                    CheckmarkRow(title: Text(theme.title), isSelected: theme == viewModel.theme) {
                         viewModel.selectTheme(theme)
                     }
                 }
@@ -24,27 +24,6 @@ struct AppearanceView: View {
         }
         .navigationTitle("Appearance")
         .navigationBarTitleDisplayMode(.inline)
-    }
-
-    private func optionRow(
-        _ title: LocalizedStringResource,
-        isSelected: Bool,
-        action: @escaping () -> Void
-    ) -> some View {
-        Button(action: action) {
-            HStack {
-                Text(title)
-                Spacer()
-                if isSelected {
-                    Image(systemName: "checkmark")
-                        .fontWeight(.semibold)
-                        .foregroundStyle(Color.accentColor)
-                }
-            }
-        }
-        // Buttons in a list take the accent color; the option name should look like plain text.
-        .tint(.primary)
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
 
