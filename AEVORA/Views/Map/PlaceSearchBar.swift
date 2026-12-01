@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Barra di ricerca che sta in cima alla mappa, per cercare i posti.
+/// Search bar at the top of the map, used to search for places.
 struct PlaceSearchBar: View {
     @Binding var text: String
 

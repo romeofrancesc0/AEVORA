@@ -7,7 +7,7 @@ enum AppTab: Hashable, CaseIterable {
     case assistant
     case profile
 
-    var title: String {
+    var title: LocalizedStringKey {
         switch self {
         case .map: "Map"
         case .collection: "Collection"
