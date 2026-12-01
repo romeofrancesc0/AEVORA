@@ -1,35 +1,10 @@
 import SwiftUI
 import UIKit
 
-/// The colors and gradients of one look of the app. The user picks one of
-/// the three themes in the settings; every screen reads the current one
-/// from the environment (`@Environment(\.themePalette)`).
-struct ThemePalette: Identifiable, Equatable {
-    enum ID: String, CaseIterable, Identifiable {
-        case ocean
-        case volcano
-        case laurisilva
-
-        var id: Self { self }
-
-        /// Name shown in the settings.
-        var title: LocalizedStringResource {
-            switch self {
-            case .ocean: "Ocean"
-            case .volcano: "Volcano"
-            case .laurisilva: "Laurel Forest"
-            }
-        }
-
-        var theme: ThemePalette {
-            switch self {
-            case .ocean: .ocean
-            case .volcano: .volcano
-            case .laurisilva: .laurisilva
-            }
-        }
-    }
-
+/// The colors and gradients of one theme of the app. The user picks the
+/// theme in the Appearance settings (`AppTheme`); every screen reads the
+/// current colors from the environment (`@Environment(\.themePalette)`).
+struct ThemePalette: Equatable {
     /// The seven colors of the soft background, from top to bottom.
     struct Background: Equatable {
         let top: Color
@@ -41,7 +16,8 @@ struct ThemePalette: Identifiable, Equatable {
         let bottomEnd: Color
     }
 
-    let id: ID
+    /// The theme these colors belong to.
+    let theme: AppTheme
     /// Main color, used for tints and highlights. Adapts to light and dark mode.
     let brand: Color
     /// Same color in light and dark mode: for fills that carry white text or icons.
@@ -59,7 +35,7 @@ struct ThemePalette: Identifiable, Equatable {
 extension ThemePalette {
     /// "Oceano e tramonto": the Atlantic teal of Las Palmas against a warm sunset coral.
     static let ocean = ThemePalette(
-        id: .ocean,
+        theme: .ocean,
         brand: Color(light: 0x0B8A99, dark: 0x35C6D4),
         brandSolid: Color(hex: 0x0B8A99),
         accent: Color(light: 0xFF7A59, dark: 0xFF9473),
@@ -79,7 +55,7 @@ extension ThemePalette {
     /// "Volcán y Calima": glowing lava against the golden haze of the calima
     /// by day and a deep basalt night by night.
     static let volcano = ThemePalette(
-        id: .volcano,
+        theme: .volcano,
         brand: Color(light: 0xD63A1E, dark: 0xFF7A4D),
         brandSolid: Color(hex: 0xC7341C),
         accent: Color(light: 0xB45309, dark: 0xFBBF24),
@@ -98,8 +74,8 @@ extension ThemePalette {
 
     /// "Laurisilva y Buganvilla": the deep green of the Canary laurel forest
     /// in its mist, with the bright bougainvillea of the island walls.
-    static let laurisilva = ThemePalette(
-        id: .laurisilva,
+    static let laurelForest = ThemePalette(
+        theme: .laurelForest,
         brand: Color(light: 0x0E7A55, dark: 0x34D399),
         brandSolid: Color(hex: 0x0E7A55),
         accent: Color(light: 0xBE185D, dark: 0xF472B6),
@@ -117,7 +93,7 @@ extension ThemePalette {
     )
 
     static func == (lhs: ThemePalette, rhs: ThemePalette) -> Bool {
-        lhs.id == rhs.id
+        lhs.theme == rhs.theme
     }
 }
 

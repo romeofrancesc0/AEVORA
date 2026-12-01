@@ -51,18 +51,18 @@ struct AppBackground: View {
 
 #Preview("Themes") {
     HStack(spacing: 0) {
-        ForEach(ThemePalette.ID.allCases) { id in
+        ForEach(AppTheme.allCases) { theme in
             AppBackground()
-                .environment(\.themePalette, id.theme)
+                .environment(\.themePalette, theme.palette)
         }
     }
 }
 
 #Preview("Themes, dark") {
     HStack(spacing: 0) {
-        ForEach(ThemePalette.ID.allCases) { id in
+        ForEach(AppTheme.allCases) { theme in
             AppBackground()
-                .environment(\.themePalette, id.theme)
+                .environment(\.themePalette, theme.palette)
         }
     }
     .preferredColorScheme(.dark)
