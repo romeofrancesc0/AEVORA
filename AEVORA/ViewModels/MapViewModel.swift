@@ -17,7 +17,7 @@ final class MapViewModel {
     /// Plaza de España, Las Palmas de Gran Canaria.
     static let startCoordinate = CLLocationCoordinate2D(latitude: 28.13447, longitude: -15.43509)
 
-    /// The start point as a place, so its marker opens the details sheet like a search result.
+    /// The start point as a place, so its marker opens the details card like a search result.
     static let startPlace = Place(
         name: "Plaza de España",
         address: "Plaza de España, Las Palmas de Gran Canaria",
@@ -38,7 +38,7 @@ final class MapViewModel {
 
     private(set) var searchState: SearchState = .idle
 
-    /// The found place the user tapped. Its details are shown in a sheet.
+    /// The found place the user tapped. Its details are shown in a card.
     var selectedPlace: Place?
 
     /// The part of the map the user is looking at. Searches look for places here.

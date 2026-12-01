@@ -37,12 +37,16 @@ struct MapView: View {
                 SearchStatusView(state: viewModel.searchState)
             }
         }
-        .sheet(item: $viewModel.selectedPlace) { place in
-            PlaceDetailsSheet(place: place)
-                .presentationDetents([.fraction(0.25), .medium])
-                // Keep the map usable while the sheet is small, so another marker can be tapped.
-                .presentationBackgroundInteraction(.enabled(upThrough: .medium))
+        // A card instead of a sheet: a sheet would cover the tab bar.
+        .safeAreaInset(edge: .bottom) {
+            if let place = viewModel.selectedPlace {
+                PlaceDetailsCard(place: place) {
+                    viewModel.selectedPlace = nil
+                }
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
         }
+        .animation(.default, value: viewModel.selectedPlace)
     }
 }
 
