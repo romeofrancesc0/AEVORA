@@ -13,12 +13,14 @@ struct MapView: View {
     }
 
     var body: some View {
-        Map(position: $viewModel.cameraPosition) {
+        Map(position: $viewModel.cameraPosition, selection: $viewModel.selectedPlace) {
             Marker("Plaza de España", coordinate: MapViewModel.startCoordinate)
+                .tag(MapViewModel.startPlace)
 
             ForEach(viewModel.places) { place in
                 Marker(place.name, systemImage: "mappin", coordinate: place.coordinate)
                     .tint(.red)
+                    .tag(place)
             }
         }
         .mapControls {
@@ -35,6 +37,16 @@ struct MapView: View {
                 SearchStatusView(state: viewModel.searchState)
             }
         }
+        // A card instead of a sheet: a sheet would cover the tab bar.
+        .safeAreaInset(edge: .bottom) {
+            if let place = viewModel.selectedPlace {
+                PlaceDetailsCard(place: place) {
+                    viewModel.selectedPlace = nil
+                }
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
+        .animation(.default, value: viewModel.selectedPlace)
     }
 }
 
@@ -46,6 +58,12 @@ struct MapView: View {
     let viewModel = MapViewModel(searcher: PreviewPlaceSearcher())
     viewModel.searchText = "Museum"
     viewModel.submitSearch()
+    return MapView(viewModel: viewModel)
+}
+
+#Preview("Place details") {
+    let viewModel = MapViewModel(searcher: PreviewPlaceSearcher())
+    viewModel.selectedPlace = PreviewPlaceSearcher.samplePlaces[0]
     return MapView(viewModel: viewModel)
 }
 
