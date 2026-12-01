@@ -1,0 +1,46 @@
+import SwiftUI
+
+/// Card at the bottom of the map with the details of the tapped place.
+/// It sits inside the Map tab, so the tab bar stays visible under it.
+struct PlaceDetailsCard: View {
+    let place: Place
+    let onClose: () -> Void
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(place.name)
+                    .font(.title2.bold())
+
+                if let address = place.address {
+                    Label(address, systemImage: "mappin.and.ellipse")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            Button(action: onClose) {
+                Image(systemName: "xmark.circle.fill")
+                    .font(.title2)
+                    .symbolRenderingMode(.hierarchical)
+                    .foregroundStyle(.secondary)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Close")
+        }
+        .padding(16)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20))
+        .shadow(color: .black.opacity(0.12), radius: 8, y: 2)
+        .padding(.horizontal, 16)
+        .padding(.bottom, 8)
+    }
+}
+
+#Preview {
+    VStack {
+        Spacer()
+        PlaceDetailsCard(place: PreviewPlaceSearcher.samplePlaces[0]) {}
+    }
+    .background(Color.gray.opacity(0.2))
+}
