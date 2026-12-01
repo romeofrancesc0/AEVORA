@@ -10,17 +10,17 @@ import Observation
 final class ThemeStore {
     private static let defaultsKey = "appTheme"
 
-    var selection: AppTheme.ID {
+    var selection: ThemePalette.ID {
         didSet { defaults.set(selection.rawValue, forKey: Self.defaultsKey) }
     }
 
-    var theme: AppTheme { selection.theme }
+    var theme: ThemePalette { selection.theme }
 
     private let defaults: UserDefaults
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
-        let saved = defaults.string(forKey: Self.defaultsKey).flatMap(AppTheme.ID.init(rawValue:))
+        let saved = defaults.string(forKey: Self.defaultsKey).flatMap(ThemePalette.ID.init(rawValue:))
         self.selection = saved ?? .ocean
     }
 }

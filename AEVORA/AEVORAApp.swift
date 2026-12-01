@@ -8,7 +8,7 @@ struct AEVORAApp: App {
         WindowGroup {
             RootTabView()
                 .environment(themeStore)
-                .environment(\.appTheme, themeStore.theme)
+                .environment(\.themePalette, themeStore.theme)
                 .tint(themeStore.theme.brand)
         }
     }

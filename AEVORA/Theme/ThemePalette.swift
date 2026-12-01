@@ -3,8 +3,8 @@ import UIKit
 
 /// The colors and gradients of one look of the app. The user picks one of
 /// the three themes in the settings; every screen reads the current one
-/// from the environment (`@Environment(\.appTheme)`).
-struct AppTheme: Identifiable, Equatable {
+/// from the environment (`@Environment(\.themePalette)`).
+struct ThemePalette: Identifiable, Equatable {
     enum ID: String, CaseIterable, Identifiable {
         case ocean
         case volcano
@@ -21,7 +21,7 @@ struct AppTheme: Identifiable, Equatable {
             }
         }
 
-        var theme: AppTheme {
+        var theme: ThemePalette {
             switch self {
             case .ocean: .ocean
             case .volcano: .volcano
@@ -56,9 +56,9 @@ struct AppTheme: Identifiable, Equatable {
 
 // MARK: - The three themes
 
-extension AppTheme {
+extension ThemePalette {
     /// "Oceano e tramonto": the Atlantic teal of Las Palmas against a warm sunset coral.
-    static let ocean = AppTheme(
+    static let ocean = ThemePalette(
         id: .ocean,
         brand: Color(light: 0x0B8A99, dark: 0x35C6D4),
         brandSolid: Color(hex: 0x0B8A99),
@@ -78,7 +78,7 @@ extension AppTheme {
 
     /// "Volcán y Calima": glowing lava against the golden haze of the calima
     /// by day and a deep basalt night by night.
-    static let volcano = AppTheme(
+    static let volcano = ThemePalette(
         id: .volcano,
         brand: Color(light: 0xD63A1E, dark: 0xFF7A4D),
         brandSolid: Color(hex: 0xC7341C),
@@ -98,7 +98,7 @@ extension AppTheme {
 
     /// "Laurisilva y Buganvilla": the deep green of the Canary laurel forest
     /// in its mist, with the bright bougainvillea of the island walls.
-    static let laurisilva = AppTheme(
+    static let laurisilva = ThemePalette(
         id: .laurisilva,
         brand: Color(light: 0x0E7A55, dark: 0x34D399),
         brandSolid: Color(hex: 0x0E7A55),
@@ -116,22 +116,22 @@ extension AppTheme {
         )
     )
 
-    static func == (lhs: AppTheme, rhs: AppTheme) -> Bool {
+    static func == (lhs: ThemePalette, rhs: ThemePalette) -> Bool {
         lhs.id == rhs.id
     }
 }
 
 // MARK: - Environment
 
-private struct AppThemeKey: EnvironmentKey {
-    static let defaultValue = AppTheme.ocean
+private struct ThemePaletteKey: EnvironmentKey {
+    static let defaultValue = ThemePalette.ocean
 }
 
 extension EnvironmentValues {
     /// The theme chosen by the user. Set once at the root of the app.
-    var appTheme: AppTheme {
-        get { self[AppThemeKey.self] }
-        set { self[AppThemeKey.self] = newValue }
+    var themePalette: ThemePalette {
+        get { self[ThemePaletteKey.self] }
+        set { self[ThemePaletteKey.self] = newValue }
     }
 }
 

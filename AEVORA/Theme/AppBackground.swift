@@ -3,7 +3,7 @@ import SwiftUI
 /// Soft background in the colors of the current theme, drifting slowly.
 /// Static when Reduce Motion is on.
 struct AppBackground: View {
-    @Environment(\.appTheme) private var theme
+    @Environment(\.themePalette) private var theme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -51,18 +51,18 @@ struct AppBackground: View {
 
 #Preview("Themes") {
     HStack(spacing: 0) {
-        ForEach(AppTheme.ID.allCases) { id in
+        ForEach(ThemePalette.ID.allCases) { id in
             AppBackground()
-                .environment(\.appTheme, id.theme)
+                .environment(\.themePalette, id.theme)
         }
     }
 }
 
 #Preview("Themes, dark") {
     HStack(spacing: 0) {
-        ForEach(AppTheme.ID.allCases) { id in
+        ForEach(ThemePalette.ID.allCases) { id in
             AppBackground()
-                .environment(\.appTheme, id.theme)
+                .environment(\.themePalette, id.theme)
         }
     }
     .preferredColorScheme(.dark)
