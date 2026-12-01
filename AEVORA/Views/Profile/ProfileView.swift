@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ProfileView: View {
     @State private var viewModel = ProfileViewModel()
+    @Environment(\.locale) private var locale
 
     var body: some View {
         NavigationStack {
@@ -40,6 +41,9 @@ struct ProfileView: View {
                     }
                 }
             }
+            // The navigation bar keeps its old title after a language change,
+            // so the list is rebuilt for each language.
+            .id(locale.identifier)
             .navigationTitle("Profile")
         }
     }
