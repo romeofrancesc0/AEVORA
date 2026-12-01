@@ -2,10 +2,16 @@
 final class PreviewSettingsStore: SettingsStoring {
     private var savedMode: AppearanceMode
     private var savedTheme: AppTheme
+    private var savedLanguage: AppLanguage?
 
-    init(mode: AppearanceMode = .system, theme: AppTheme = UserDefaultsSettingsStore.defaultTheme) {
+    init(
+        mode: AppearanceMode = .system,
+        theme: AppTheme = UserDefaultsSettingsStore.defaultTheme,
+        language: AppLanguage? = nil
+    ) {
         savedMode = mode
         savedTheme = theme
+        savedLanguage = language
     }
 
     func appearanceMode() -> AppearanceMode {
@@ -22,5 +28,13 @@ final class PreviewSettingsStore: SettingsStoring {
 
     func setTheme(_ theme: AppTheme) {
         savedTheme = theme
+    }
+
+    func language() -> AppLanguage? {
+        savedLanguage
+    }
+
+    func setLanguage(_ language: AppLanguage) {
+        savedLanguage = language
     }
 }

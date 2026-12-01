@@ -1,7 +1,6 @@
 import SwiftUI
 
 /// Content of a Profile row: an icon, a title and, when there is one, the current value.
-/// Used both by rows without a screen behind them and by navigation links.
 struct SettingsRowLabel: View {
     let title: LocalizedStringKey
     let systemImage: String

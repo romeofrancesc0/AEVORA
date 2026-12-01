@@ -7,7 +7,15 @@ struct ProfileView: View {
         NavigationStack {
             List {
                 Section("Settings") {
-                    SettingsRow(title: "Language", systemImage: "globe", value: Text(viewModel.languageName))
+                    NavigationLink {
+                        LanguageView(viewModel: viewModel)
+                    } label: {
+                        SettingsRowLabel(
+                            title: "Language",
+                            systemImage: "globe",
+                            value: Text(verbatim: viewModel.language.nativeName)
+                        )
+                    }
                     NavigationLink {
                         AppearanceView(viewModel: viewModel)
                     } label: {

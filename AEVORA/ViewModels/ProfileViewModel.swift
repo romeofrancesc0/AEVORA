@@ -3,28 +3,21 @@ import Observation
 
 /// State of the Profile tab.
 ///
-/// The appearance mode and the theme are saved on the device. The language is
-/// still a fixed example value; choosing it comes in a later step.
+/// The appearance mode, the theme and the language are saved on the device.
 @MainActor
 @Observable
 final class ProfileViewModel {
     private(set) var appearanceMode: AppearanceMode
     private(set) var theme: AppTheme
+    private(set) var language: AppLanguage
 
-    private let languageCode = "en"
     private let settings: SettingsStoring
 
     init(settings: SettingsStoring = UserDefaultsSettingsStore()) {
         self.settings = settings
         appearanceMode = settings.appearanceMode()
         theme = settings.theme()
-    }
-
-    /// Name of the selected language, written in the language the app is shown in.
-    var languageName: String {
-        let appLanguage = Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en")
-        let name = appLanguage.localizedString(forLanguageCode: languageCode) ?? languageCode
-        return name.capitalized(with: appLanguage)
+        language = settings.language() ?? .device
     }
 
     func selectAppearanceMode(_ mode: AppearanceMode) {
@@ -35,5 +28,10 @@ final class ProfileViewModel {
     func selectTheme(_ newTheme: AppTheme) {
         theme = newTheme
         settings.setTheme(newTheme)
+    }
+
+    func selectLanguage(_ newLanguage: AppLanguage) {
+        language = newLanguage
+        settings.setLanguage(newLanguage)
     }
 }
