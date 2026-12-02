@@ -1,4 +1,5 @@
 import MapKit
+import SwiftUI
 
 /// Searches places with Apple Maps (`MKLocalSearch`).
 struct MapKitPlaceSearcher: PlaceSearching {
@@ -40,5 +41,10 @@ struct MapKitPlaceSearcher: PlaceSearching {
                 longitude: coordinate.longitude
             )
         }
+    }
+
+    func address(of feature: MapFeature) async throws -> String? {
+        let item = try await MKMapItemRequest(feature: feature).mapItem
+        return item.placemark.title
     }
 }

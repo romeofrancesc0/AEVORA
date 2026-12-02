@@ -4,7 +4,7 @@ import CoreLocation
 struct Place: Identifiable, Hashable {
     let id = UUID()
     let name: String
-    let address: String?
+    var address: String?
     let latitude: Double
     let longitude: Double
 

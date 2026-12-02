@@ -38,12 +38,22 @@ final class MapViewModel {
 
     private(set) var searchState: SearchState = .idle
 
-    /// The found place the user tapped. Its details are shown in a card.
-    var selectedPlace: Place?
+    /// The place whose details are shown in a card: one of our markers or a place of Apple Maps.
+    private(set) var selectedPlace: Place?
+
+    /// The Apple Maps place the user tapped, like a shop, a museum or a beach.
+    var selectedFeature: MapFeature? {
+        didSet {
+            if selectedFeature != oldValue {
+                showDetails(of: selectedFeature)
+            }
+        }
+    }
 
     /// The part of the map the user is looking at. Searches look for places here.
     private var visibleRegion = MapViewModel.startRegion
     private var searchTask: Task<Void, Never>?
+    private var addressTask: Task<Void, Never>?
     private let searcher: PlaceSearching
 
     private static let startRegion = MKCoordinateRegion(
@@ -77,7 +87,7 @@ final class MapViewModel {
 
         // A new search replaces the one still running.
         searchTask?.cancel()
-        selectedPlace = nil
+        closeDetails()
         searchState = .loading
 
         searchTask = Task {
@@ -97,6 +107,44 @@ final class MapViewModel {
         }
     }
 
+    /// Shows the details of one of our markers.
+    func select(_ place: Place) {
+        selectedFeature = nil
+        selectedPlace = place
+    }
+
+    /// Closes the card and clears the tapped place on the map.
+    func closeDetails() {
+        selectedFeature = nil
+        selectedPlace = nil
+    }
+
+    /// Shows the name of the tapped place right away. The address comes from Apple Maps a moment later.
+    private func showDetails(of feature: MapFeature?) {
+        addressTask?.cancel()
+        guard let feature, let name = feature.title else {
+            selectedPlace = nil
+            return
+        }
+
+        let place = Place(
+            name: name,
+            address: nil,
+            latitude: feature.coordinate.latitude,
+            longitude: feature.coordinate.longitude
+        )
+        selectedPlace = place
+
+        addressTask = Task {
+            // Without the address the card still shows the name, so a failed lookup is not an error.
+            guard let address = try? await searcher.address(of: feature),
+                  !Task.isCancelled,
+                  selectedPlace?.id == place.id
+            else { return }
+            selectedPlace?.address = address
+        }
+    }
+
     /// Moves the camera so that every found place is visible.
     private func showOnMap(_ places: [Place]) {
         let area = places
@@ -113,7 +161,7 @@ final class MapViewModel {
     private func clearSearch() {
         searchTask?.cancel()
         searchTask = nil
-        selectedPlace = nil
+        closeDetails()
         searchState = .idle
     }
 }

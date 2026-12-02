@@ -1,4 +1,5 @@
 import MapKit
+import SwiftUI
 
 /// A fake place search with fixed results, used by previews and tests.
 struct PreviewPlaceSearcher: PlaceSearching {
@@ -10,6 +11,13 @@ struct PreviewPlaceSearcher: PlaceSearching {
             throw URLError(.notConnectedToInternet)
         }
         return places
+    }
+
+    func address(of feature: MapFeature) async throws -> String? {
+        if shouldFail {
+            throw URLError(.notConnectedToInternet)
+        }
+        return "Calle Mayor de Triana 1, Las Palmas"
     }
 
     static let samplePlaces = [
