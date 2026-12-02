@@ -130,6 +130,7 @@ final class MapViewModel {
         let place = Place(
             name: name,
             address: nil,
+            category: PlaceCategory(feature.pointOfInterestCategory),
             latitude: feature.coordinate.latitude,
             longitude: feature.coordinate.longitude
         )
