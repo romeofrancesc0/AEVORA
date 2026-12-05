@@ -4,8 +4,6 @@ struct AssistantView: View {
     @State private var viewModel = AssistantViewModel()
     @FocusState private var isInputFocused: Bool
 
-    @Environment(\.themePalette) private var theme
-
     var body: some View {
         GeometryReader { proxy in
             ZStack(alignment: .leading) {
@@ -106,7 +104,8 @@ struct AssistantView: View {
             }
             .accessibilityLabel("Dismiss")
         }
-        .foregroundStyle(theme.accent)
+        // Red in every theme, so it always reads as an error.
+        .foregroundStyle(.red)
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
         .appGlass(in: Capsule())
