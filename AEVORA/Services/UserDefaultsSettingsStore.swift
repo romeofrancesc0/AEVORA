@@ -3,9 +3,10 @@ import Foundation
 /// Keeps the settings in `UserDefaults`, so they stay on the device only.
 struct UserDefaultsSettingsStore: SettingsStoring {
     /// Keys of the saved settings. The app root can read them with `@AppStorage`
-    /// to apply the chosen mode and theme to every screen.
+    /// to apply the chosen mode, theme and language to every screen.
     static let appearanceModeKey = "appearanceMode"
     static let themeKey = "theme"
+    static let languageKey = "language"
 
     /// Theme used until the user picks one.
     static let defaultTheme = AppTheme.ocean
@@ -28,5 +29,13 @@ struct UserDefaultsSettingsStore: SettingsStoring {
 
     func setTheme(_ theme: AppTheme) {
         defaults.set(theme.rawValue, forKey: Self.themeKey)
+    }
+
+    func language() -> AppLanguage? {
+        defaults.string(forKey: Self.languageKey).flatMap(AppLanguage.init(rawValue:))
+    }
+
+    func setLanguage(_ language: AppLanguage) {
+        defaults.set(language.rawValue, forKey: Self.languageKey)
     }
 }

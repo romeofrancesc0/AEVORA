@@ -4,4 +4,7 @@ protocol SettingsStoring {
     func setAppearanceMode(_ mode: AppearanceMode)
     func theme() -> AppTheme
     func setTheme(_ theme: AppTheme)
+    /// The chosen language, or `nil` while the user has not picked one and the app follows the device.
+    func language() -> AppLanguage?
+    func setLanguage(_ language: AppLanguage)
 }
