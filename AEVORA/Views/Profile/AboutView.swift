@@ -4,22 +4,15 @@ import SwiftUI
 struct AboutView: View {
     @State private var viewModel = AboutViewModel()
 
-    private let iconSize: CGFloat = 72
-
     var body: some View {
         List {
             Section {
                 VStack(spacing: 8) {
-                    Image(systemName: "map.circle.fill")
-                        .resizable()
-                        .scaledToFit()
-                        .symbolRenderingMode(.hierarchical)
-                        .foregroundStyle(.tint)
-                        .frame(width: iconSize, height: iconSize)
-                        .accessibilityHidden(true)
+                    GradientIcon(systemName: "map.fill", size: 76)
+                        .padding(.bottom, 4)
 
                     Text(verbatim: "AEVORA")
-                        .font(.largeTitle.bold())
+                        .font(.rounded(.largeTitle, weight: .bold))
 
                     Text("A tourist guide for Las Palmas de Gran Canaria.")
                         .font(.subheadline)
@@ -45,6 +38,7 @@ struct AboutView: View {
                 Text("Made as a university project.")
             }
         }
+        .appScreenBackground()
         .navigationTitle("About AEVORA")
         .navigationBarTitleDisplayMode(.inline)
     }

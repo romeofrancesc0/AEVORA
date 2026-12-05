@@ -32,15 +32,16 @@ struct ProfileView: View {
                     NavigationLink {
                         AboutView()
                     } label: {
-                        Label("About AEVORA", systemImage: "info.circle")
+                        SettingsRowLabel(title: "About AEVORA", systemImage: "info")
                     }
                     NavigationLink {
                         PrivacyPolicyView()
                     } label: {
-                        Label("Privacy Policy", systemImage: "hand.raised")
+                        SettingsRowLabel(title: "Privacy Policy", systemImage: "hand.raised.fill")
                     }
                 }
             }
+            .appScreenBackground()
             .navigationTitle(localizedTitle("Profile", locale: locale))
         }
     }

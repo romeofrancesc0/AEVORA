@@ -13,6 +13,7 @@ struct LanguageView: View {
                 }
             }
         }
+        .appScreenBackground()
         .navigationTitle(localizedTitle("Language", locale: locale))
         .navigationBarTitleDisplayMode(.inline)
     }
