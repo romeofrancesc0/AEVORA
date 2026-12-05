@@ -13,46 +13,34 @@ struct PlaceDetailView: View {
     let viewModel: CollectionViewModel
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.themePalette) private var theme
 
     var body: some View {
-        if let place = viewModel.place(id: route.placeID, in: route.collectionID) {
-            content(for: place)
-                .navigationTitle(place.name)
-                .navigationBarTitleDisplayMode(.inline)
-        } else {
-            ContentUnavailableView("Place not found", systemImage: "mappin.slash")
+        Group {
+            if let place = viewModel.place(id: route.placeID, in: route.collectionID) {
+                content(for: place)
+                    .navigationTitle(place.name)
+                    .navigationBarTitleDisplayMode(.inline)
+            } else {
+                ContentUnavailableView("Place not found", systemImage: "mappin.slash")
+            }
         }
+        .appScreenBackground()
     }
 
     private func content(for place: SavedPlace) -> some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
+            VStack(spacing: 16) {
                 map(for: place)
-
-                VStack(alignment: .leading, spacing: 8) {
-                    Label {
-                        Text(place.category.title)
-                    } icon: {
-                        Image(systemName: place.category.systemImage)
-                    }
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(.tint)
-
-                    Text(place.name)
-                        .font(.title.bold())
-
-                    Text(place.address)
-                        .font(.body)
-                        .foregroundStyle(.secondary)
-                }
+                info(for: place)
 
                 VStack(spacing: 12) {
                     if let url = place.mapsURL {
                         Link(destination: url) {
-                            Label("Open in Maps", systemImage: "map")
+                            Label("Open in Maps", systemImage: "map.fill")
                                 .frame(maxWidth: .infinity)
                         }
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(.appProminent)
                     }
 
                     Button(role: .destructive) {
@@ -62,12 +50,36 @@ struct PlaceDetailView: View {
                         Label("Remove from collection", systemImage: "trash")
                             .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(.appSecondary)
                 }
-                .controlSize(.large)
+                .padding(.top, 4)
             }
             .padding(16)
         }
+    }
+
+    private func info(for place: SavedPlace) -> some View {
+        HStack(alignment: .top, spacing: 14) {
+            GradientIcon(systemName: place.category.systemImage, size: 52)
+
+            VStack(alignment: .leading, spacing: 6) {
+                Text(place.category.title)
+                    .font(.rounded(.footnote, weight: .bold))
+                    .foregroundStyle(theme.brand)
+
+                Text(place.name)
+                    .font(.rounded(.title2, weight: .bold))
+
+                Label(place.address, systemImage: "mappin.and.ellipse")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+
+            Spacer(minLength: 0)
+        }
+        .padding(18)
+        .appCard()
+        .accessibilityElement(children: .combine)
     }
 
     private func map(for place: SavedPlace) -> some View {
@@ -77,9 +89,10 @@ struct PlaceDetailView: View {
             interactionModes: []
         ) {
             Marker(place.name, systemImage: place.category.systemImage, coordinate: place.coordinate)
+                .tint(theme.brandSolid)
         }
-        .frame(height: 220)
-        .clipShape(.rect(cornerRadius: 16))
+        .frame(height: 240)
+        .appCard(cornerRadius: 28)
         .accessibilityHidden(true)
     }
 }

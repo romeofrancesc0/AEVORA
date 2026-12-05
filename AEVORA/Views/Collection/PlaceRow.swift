@@ -6,21 +6,17 @@ struct PlaceRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: place.category.systemImage)
-                .font(.title3)
-                .foregroundStyle(.tint)
-                .frame(width: 40, height: 40)
-                .background(.tint.opacity(0.12), in: .circle)
-                .accessibilityHidden(true)
+            GradientIcon(systemName: place.category.systemImage, size: 40)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(place.name)
-                    .font(.body)
+                    .font(.rounded(.body, weight: .semibold))
                 Text(place.address)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
         }
+        .padding(.vertical, 2)
         .accessibilityElement(children: .combine)
     }
 }
@@ -30,4 +26,5 @@ struct PlaceRow: View {
         PlaceRow(place: SamplePlaces.all[0])
         PlaceRow(place: SamplePlaces.all[3])
     }
+    .appScreenBackground()
 }

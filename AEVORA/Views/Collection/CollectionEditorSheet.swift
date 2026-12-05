@@ -21,6 +21,7 @@ struct CollectionEditorSheet: View {
     let onSave: (_ name: String, _ symbol: String, _ cover: CollectionViewModel.CoverChange) -> Void
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.themePalette) private var theme
     @State private var name: String
     @State private var symbol: String
     @State private var pickerItem: PhotosPickerItem?
@@ -81,8 +82,10 @@ struct CollectionEditorSheet: View {
                         }
                     }
                     .padding(.vertical, 8)
+                    .sensoryFeedback(.selection, trigger: symbol)
                 }
             }
+            .appScreenBackground()
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -106,11 +109,11 @@ struct CollectionEditorSheet: View {
 
     private var coverSection: some View {
         Section("Cover") {
-            CollectionCover(image: shownCover, showsEmptyHint: true)
+            // Shows how the collection will look, with the chosen icon when there is no photo.
+            CollectionCover(image: shownCover, symbol: symbol)
                 .frame(height: 150)
-                .clipShape(.rect(cornerRadius: 12))
-                .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(.separator) }
-                .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
+                .clipShape(.rect(cornerRadius: 16, style: .continuous))
+                .listRowInsets(EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8))
 
             PhotosPicker(selection: $pickerItem, matching: .images) {
                 Label(shownCover == nil ? "Choose a photo" : "Change photo", systemImage: "photo")
@@ -157,7 +160,15 @@ struct CollectionEditorSheet: View {
                 .font(.title2)
                 .frame(width: 52, height: 52)
                 .foregroundStyle(isSelected ? Color.white : Color.primary)
-                .background(isSelected ? Color.accentColor : Color.secondary.opacity(0.15), in: .circle)
+                .background {
+                    if isSelected {
+                        Circle().fill(theme.brandGradient)
+                    } else {
+                        Circle().fill(Color.secondary.opacity(0.15))
+                    }
+                }
+                .scaleEffect(isSelected ? 1.08 : 1)
+                .animation(.snappy, value: isSelected)
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
