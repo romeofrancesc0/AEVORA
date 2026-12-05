@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ProfileView: View {
     @State private var viewModel = ProfileViewModel()
+    @Environment(\.locale) private var locale
 
     var body: some View {
         NavigationStack {
@@ -40,7 +41,7 @@ struct ProfileView: View {
                     }
                 }
             }
-            .navigationTitle("Profile")
+            .navigationTitle(localizedTitle("Profile", locale: locale))
         }
     }
 }
