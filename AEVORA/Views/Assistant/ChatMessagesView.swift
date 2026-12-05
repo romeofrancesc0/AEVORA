@@ -1,9 +1,11 @@
 import SwiftUI
 
-/// The scrolling conversation, or a short welcome while it is still empty.
+/// The scrolling conversation or, while it is still empty, a welcome with
+/// ready-made questions.
 struct ChatMessagesView: View {
     let messages: [ChatMessage]
     let isReplying: Bool
+    let onSuggestion: (String) -> Void
 
     private let bottomID = "bottom"
 
@@ -16,19 +18,30 @@ struct ChatMessagesView: View {
     }
 
     private var emptyState: some View {
-        VStack(spacing: 12) {
-            Image(systemName: "sparkles")
-                .font(.system(size: 36))
-                .foregroundStyle(.tint)
-            Text("Ask me anything")
-                .font(.title2.weight(.semibold))
-            Text("Places to visit, things to do and local tips.")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
+        // Scrollable, so the welcome still fits on small screens and with large text.
+        ScrollView {
+            VStack(spacing: 14) {
+                AssistantOrb()
+                    .padding(.bottom, 10)
+
+                Text("Ask me anything")
+                    .font(.rounded(.title, weight: .bold))
+
+                Text("Places to visit, things to do and local tips.")
+                    .font(.rounded(.subheadline))
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+
+                SuggestionChips(onSelect: onSuggestion)
+                    .padding(.top, 14)
+            }
+            .padding(32)
+            .frame(maxWidth: .infinity)
+            .containerRelativeFrame(.vertical)
         }
-        .padding(32)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .scrollBounceBehavior(.basedOnSize)
+        .scrollDismissesKeyboard(.interactively)
+        .transition(.opacity)
     }
 
     private var conversation: some View {
@@ -39,21 +52,14 @@ struct ChatMessagesView: View {
                         MessageBubble(message: message)
                     }
                     if isReplying {
-                        HStack {
-                            ProgressView()
-                                .padding(.horizontal, 14)
-                                .padding(.vertical, 12)
-                                .background(
-                                    Color(.secondarySystemBackground),
-                                    in: RoundedRectangle(cornerRadius: 20, style: .continuous)
-                                )
-                            Spacer()
-                        }
+                        TypingIndicator()
                     }
                     Color.clear.frame(height: 1).id(bottomID)
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 12)
+                .animation(.spring(duration: 0.35), value: messages.count)
+                .animation(.spring(duration: 0.35), value: isReplying)
             }
             .scrollDismissesKeyboard(.interactively)
             .onChange(of: messages.count) { scrollToBottom(proxy) }
@@ -68,16 +74,23 @@ struct ChatMessagesView: View {
 }
 
 #Preview("Empty") {
-    ChatMessagesView(messages: [], isReplying: false)
+    ZStack {
+        AppBackground()
+        ChatMessagesView(messages: [], isReplying: false, onSuggestion: { _ in })
+    }
 }
 
 #Preview("Conversation") {
-    ChatMessagesView(
-        messages: [
-            ChatMessage(role: .user, text: "What can I visit near Plaza de España?"),
-            ChatMessage(role: .assistant, text: "Parque San Telmo and Vegueta are both a short walk away."),
-            ChatMessage(role: .user, text: "And somewhere to eat?")
-        ],
-        isReplying: true
-    )
+    ZStack {
+        AppBackground()
+        ChatMessagesView(
+            messages: [
+                ChatMessage(role: .user, text: "What can I visit near Plaza de España?"),
+                ChatMessage(role: .assistant, text: "Parque San Telmo and Vegueta are both a short walk away."),
+                ChatMessage(role: .user, text: "And somewhere to eat?"),
+            ],
+            isReplying: true,
+            onSuggestion: { _ in }
+        )
+    }
 }
