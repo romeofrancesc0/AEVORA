@@ -28,6 +28,7 @@ struct PrivacyPolicyView: View {
                 Text("AEVORA is not a commercial app, so there is no contact address. You can find the team in About AEVORA.")
             }
         }
+        .appScreenBackground()
         .navigationTitle("Privacy Policy")
         .navigationBarTitleDisplayMode(.inline)
     }

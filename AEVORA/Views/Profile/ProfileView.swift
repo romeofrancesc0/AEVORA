@@ -13,7 +13,7 @@ struct ProfileView: View {
                     } label: {
                         SettingsRowLabel(
                             title: "Language",
-                            systemImage: "globe",
+                            systemImage: "globe.europe.africa.fill",
                             value: Text(verbatim: viewModel.language.nativeName)
                         )
                     }
@@ -22,7 +22,7 @@ struct ProfileView: View {
                     } label: {
                         SettingsRowLabel(
                             title: "Appearance",
-                            systemImage: "circle.lefthalf.filled",
+                            systemImage: "paintpalette.fill",
                             value: Text("\(Text(viewModel.appearanceMode.title)) · \(Text(viewModel.theme.title))")
                         )
                     }
@@ -32,15 +32,16 @@ struct ProfileView: View {
                     NavigationLink {
                         AboutView()
                     } label: {
-                        Label("About AEVORA", systemImage: "info.circle")
+                        SettingsRowLabel(title: "About AEVORA", systemImage: "info")
                     }
                     NavigationLink {
                         PrivacyPolicyView()
                     } label: {
-                        Label("Privacy Policy", systemImage: "hand.raised")
+                        SettingsRowLabel(title: "Privacy Policy", systemImage: "hand.raised.fill")
                     }
                 }
             }
+            .appScreenBackground()
             .navigationTitle(localizedTitle("Profile", locale: locale))
         }
     }
