@@ -36,6 +36,7 @@ struct AppSecondaryButtonStyle: ButtonStyle {
     private struct StyledLabel: View {
         let configuration: ButtonStyleConfiguration
         @Environment(\.themePalette) private var theme
+        @Environment(\.isEnabled) private var isEnabled
 
         var body: some View {
             configuration.label
@@ -44,6 +45,7 @@ struct AppSecondaryButtonStyle: ButtonStyle {
                 .padding(.horizontal, 22)
                 .padding(.vertical, 14)
                 .appGlass(in: Capsule())
+                .opacity(isEnabled ? 1 : 0.5)
                 .scaleEffect(configuration.isPressed ? 0.96 : 1)
                 .animation(.snappy(duration: 0.2), value: configuration.isPressed)
         }
@@ -75,6 +77,12 @@ extension ButtonStyle where Self == AppSecondaryButtonStyle {
                 Text(verbatim: "Remove")
             }
             .buttonStyle(.appSecondary)
+
+            Button {} label: {
+                Text(verbatim: "Disabled")
+            }
+            .buttonStyle(.appSecondary)
+            .disabled(true)
         }
     }
 }
