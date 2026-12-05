@@ -30,11 +30,11 @@ struct SearchStatusView: View {
         HStack(spacing: 8) {
             content()
         }
-        .font(.subheadline)
+        .font(.rounded(.subheadline))
         .foregroundStyle(.secondary)
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+        .appGlass(in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .padding(.horizontal, 16)
         .accessibilityElement(children: .combine)
     }

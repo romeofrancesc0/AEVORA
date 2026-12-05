@@ -2,25 +2,27 @@ import SwiftUI
 
 /// Card at the bottom of the map with the details of the tapped place.
 /// It sits inside the Map tab, so the tab bar stays visible under it.
+/// Built like the place card in Collection: a gradient icon, then the kind of place,
+/// the name and the address.
 struct PlaceDetailsCard: View {
     let place: Place
     let onClose: () -> Void
 
-    var body: some View {
-        HStack(alignment: .top, spacing: 12) {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(place.name)
-                    .font(.title2.bold())
+    @Environment(\.themePalette) private var theme
 
+    var body: some View {
+        HStack(alignment: .top, spacing: 14) {
+            GradientIcon(systemName: place.category?.systemImage ?? "mappin", size: 52)
+
+            VStack(alignment: .leading, spacing: 6) {
                 if let category = place.category {
-                    Label {
-                        Text(category.title)
-                    } icon: {
-                        Image(systemName: category.systemImage)
-                    }
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.tint)
+                    Text(category.title)
+                        .font(.rounded(.footnote, weight: .bold))
+                        .foregroundStyle(theme.brand)
                 }
+
+                Text(place.name)
+                    .font(.rounded(.title2, weight: .bold))
 
                 if let address = place.address {
                     Label(address, systemImage: "mappin.and.ellipse")
@@ -39,9 +41,8 @@ struct PlaceDetailsCard: View {
             .buttonStyle(.plain)
             .accessibilityLabel("Close")
         }
-        .padding(16)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20))
-        .shadow(color: .black.opacity(0.12), radius: 8, y: 2)
+        .padding(18)
+        .appCard()
         .padding(.horizontal, 16)
         .padding(.bottom, 8)
     }
@@ -52,5 +53,16 @@ struct PlaceDetailsCard: View {
         Spacer()
         PlaceDetailsCard(place: PreviewPlaceSearcher.samplePlaces[0]) {}
     }
-    .background(Color.gray.opacity(0.2))
+    .background { AppBackground() }
+}
+
+#Preview("Without category") {
+    VStack {
+        Spacer()
+        PlaceDetailsCard(
+            place: Place(name: "Autoescuela Alcaravaneras", address: nil, latitude: 28.13, longitude: -15.43)
+        ) {}
+    }
+    .background { AppBackground() }
+    .preferredColorScheme(.dark)
 }
