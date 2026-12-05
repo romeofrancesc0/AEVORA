@@ -4,7 +4,9 @@ import CoreLocation
 struct Place: Identifiable, Hashable {
     let id = UUID()
     let name: String
-    let address: String?
+    var address: String?
+    /// The kind of place, when Apple Maps knows it.
+    var category: PlaceCategory? = nil
     let latitude: Double
     let longitude: Double
 

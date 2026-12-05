@@ -12,6 +12,16 @@ struct PlaceDetailsCard: View {
                 Text(place.name)
                     .font(.title2.bold())
 
+                if let category = place.category {
+                    Label {
+                        Text(category.title)
+                    } icon: {
+                        Image(systemName: category.systemImage)
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.tint)
+                }
+
                 if let address = place.address {
                     Label(address, systemImage: "mappin.and.ellipse")
                         .font(.subheadline)

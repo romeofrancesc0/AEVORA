@@ -13,14 +13,17 @@ struct MapView: View {
     }
 
     var body: some View {
-        Map(position: $viewModel.cameraPosition, selection: $viewModel.selectedPlace) {
-            Marker("Plaza de España", coordinate: MapViewModel.startCoordinate)
-                .tag(MapViewModel.startPlace)
+        // The selection is for the places of Apple Maps. On iOS 17 it cannot also hold our own
+        // markers, so they are buttons that open the card themselves.
+        Map(position: $viewModel.cameraPosition, selection: $viewModel.selectedFeature) {
+            Annotation("Plaza de España", coordinate: MapViewModel.startCoordinate) {
+                markerButton(for: MapViewModel.startPlace, tint: .accentColor)
+            }
 
             ForEach(viewModel.places) { place in
-                Marker(place.name, systemImage: "mappin", coordinate: place.coordinate)
-                    .tint(.red)
-                    .tag(place)
+                Annotation(place.name, coordinate: place.coordinate) {
+                    markerButton(for: place, tint: .red)
+                }
             }
         }
         .mapControls {
@@ -41,12 +44,22 @@ struct MapView: View {
         .safeAreaInset(edge: .bottom) {
             if let place = viewModel.selectedPlace {
                 PlaceDetailsCard(place: place) {
-                    viewModel.selectedPlace = nil
+                    viewModel.closeDetails()
                 }
                 .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
         .animation(.default, value: viewModel.selectedPlace)
+    }
+
+    private func markerButton(for place: Place, tint: Color) -> some View {
+        Button {
+            viewModel.select(place)
+        } label: {
+            PlaceMarker(tint: tint)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(verbatim: place.name))
     }
 }
 
@@ -63,7 +76,7 @@ struct MapView: View {
 
 #Preview("Place details") {
     let viewModel = MapViewModel(searcher: PreviewPlaceSearcher())
-    viewModel.selectedPlace = PreviewPlaceSearcher.samplePlaces[0]
+    viewModel.select(PreviewPlaceSearcher.samplePlaces[0])
     return MapView(viewModel: viewModel)
 }
 
