@@ -3,8 +3,6 @@ import SwiftUI
 /// Lets the user choose the language of the app. The choice is saved right away.
 struct LanguageView: View {
     let viewModel: ProfileViewModel
-    // The navigation bar keeps its title text until this view is drawn again.
-    // Reading the locale redraws the view when the user picks another language.
     @Environment(\.locale) private var locale
 
     var body: some View {
@@ -15,7 +13,7 @@ struct LanguageView: View {
                 }
             }
         }
-        .navigationTitle("Language")
+        .navigationTitle(localizedTitle("Language", locale: locale))
         .navigationBarTitleDisplayMode(.inline)
     }
 }

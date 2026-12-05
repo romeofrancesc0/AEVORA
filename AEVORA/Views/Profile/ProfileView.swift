@@ -41,10 +41,7 @@ struct ProfileView: View {
                     }
                 }
             }
-            // The navigation bar keeps its old title after a language change,
-            // so the list is rebuilt for each language.
-            .id(locale.identifier)
-            .navigationTitle("Profile")
+            .navigationTitle(localizedTitle("Profile", locale: locale))
         }
     }
 }
