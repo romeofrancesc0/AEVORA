@@ -1194,6 +1194,40 @@
         }
       }
     },
+    "Dictation asks for access to the microphone and to speech recognition the first time you use it. Apple turns your voice into text and may receive the recording to do so. The app does not keep it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Diktierfunktion fragt beim ersten Mal nach Zugriff auf das Mikrofon und die Spracherkennung. Apple wandelt deine Stimme in Text um und kann dafür die Aufnahme erhalten. Die App speichert sie nicht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El dictado pide acceso al micrófono y al reconocimiento de voz la primera vez que lo usas. Apple convierte tu voz en texto y para ello puede recibir la grabación. La app no la guarda."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La dictée demande l'accès au micro et à la reconnaissance vocale la première fois que vous l'utilisez. Apple transforme votre voix en texte et peut recevoir l'enregistrement pour cela. L'app ne le conserve pas."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diktiranje traži pristup mikrofonu i prepoznavanju govora kad ga prvi put koristiš. Apple pretvara tvoj glas u tekst i za to može primiti snimku. Aplikacija je ne sprema."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La dettatura chiede l'accesso al microfono e al riconoscimento vocale la prima volta che la usi. Apple trasforma la tua voce in testo e per farlo può ricevere la registrazione. L'app non la conserva."
+          }
+        }
+      }
+    },
     "Dictation is not available right now." : {
       "localizations" : {
         "de" : {
@@ -3373,6 +3407,40 @@
         }
       }
     },
+    "The assistant is not connected yet. It answers with a sample reply, so your questions do not leave the phone. Conversations are kept only while the app is open." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Assistent ist noch nicht verbunden. Er antwortet mit einer Beispielnachricht, daher verlassen deine Fragen das Telefon nicht. Unterhaltungen bleiben nur erhalten, solange die App geöffnet ist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El asistente todavía no está conectado. Responde con un mensaje de ejemplo, así que tus preguntas no salen del teléfono. Las conversaciones se guardan solo mientras la app está abierta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'assistant n'est pas encore connecté. Il répond avec un message d'exemple, donc vos questions ne quittent pas le téléphone. Les conversations sont gardées seulement tant que l'app est ouverte."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asistent još nije povezan. Odgovara probnom porukom, pa tvoja pitanja ne izlaze s telefona. Razgovori se čuvaju samo dok je aplikacija otvorena."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'assistente non è ancora collegato. Risponde con un messaggio di prova, quindi le tue domande non lasciano il telefono. Le conversazioni restano solo finché l'app è aperta."
+          }
+        }
+      }
+    },
     "The assistant is writing" : {
       "localizations" : {
         "de" : {
@@ -3645,6 +3713,40 @@
         }
       }
     },
+    "When you tap a place on the map, the app asks Apple for its address." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn du auf der Karte auf einen Ort tippst, fragt die App Apple nach seiner Adresse."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuando tocas un lugar en el mapa, la app pide su dirección a Apple."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quand vous touchez un lieu sur la carte, l'app demande son adresse à Apple."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kad dodirneš mjesto na karti, aplikacija traži njegovu adresu od Applea."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quando tocchi un luogo sulla mappa, l'app chiede ad Apple il suo indirizzo."
+          }
+        }
+      }
+    },
     "Where can I eat tapas?" : {
       "localizations" : {
         "de" : {
@@ -3743,6 +3845,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le tue scelte nell'app vengono salvate solo su questo iPhone. Non vengono inviate da nessuna parte."
+          }
+        }
+      }
+    },
+    "Your collections and the cover photos you choose are saved only on this iPhone. The app can only see the photos you pick yourself." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Sammlungen und die Titelfotos, die du auswählst, werden nur auf diesem iPhone gespeichert. Die App sieht nur die Fotos, die du selbst auswählst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus colecciones y las fotos de portada que eliges se guardan solo en este iPhone. La app solo ve las fotos que eliges tú."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos collections et les photos de couverture que vous choisissez sont enregistrées uniquement sur cet iPhone. L'app ne voit que les photos que vous choisissez vous-même."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tvoje kolekcije i naslovne fotografije koje odabereš spremaju se samo na ovom iPhoneu. Aplikacija vidi samo fotografije koje sam odabereš."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le tue collezioni e le foto di copertina che scegli vengono salvate solo su questo iPhone. L'app vede solo le foto che scegli tu."
           }
         }
       }

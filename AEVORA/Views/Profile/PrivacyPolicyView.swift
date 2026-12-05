@@ -14,6 +14,16 @@ struct PrivacyPolicyView: View {
 
             Section("Map search") {
                 Text("When you search for a place, the text you type and the area of the map you are looking at are sent to Apple to find results. Apple handles this data under its own privacy policy.")
+                Text("When you tap a place on the map, the app asks Apple for its address.")
+            }
+
+            Section("Collection") {
+                Text("Your collections and the cover photos you choose are saved only on this iPhone. The app can only see the photos you pick yourself.")
+            }
+
+            Section("Assistant") {
+                Text("The assistant is not connected yet. It answers with a sample reply, so your questions do not leave the phone. Conversations are kept only while the app is open.")
+                Text("Dictation asks for access to the microphone and to speech recognition the first time you use it. Apple turns your voice into text and may receive the recording to do so. The app does not keep it.")
             }
 
             Section("Settings") {
