@@ -10,6 +10,7 @@ struct PlaceSearchBar: View {
                 .foregroundStyle(.secondary)
 
             TextField("Search places", text: $text)
+                .font(.rounded(.body))
                 .submitLabel(.search)
 
             if !text.isEmpty {
@@ -25,7 +26,7 @@ struct PlaceSearchBar: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 12)
-        .background(.regularMaterial, in: Capsule())
+        .appGlass(in: Capsule())
         .shadow(color: .black.opacity(0.12), radius: 8, y: 2)
         .padding(.horizontal, 16)
         .padding(.top, 8)

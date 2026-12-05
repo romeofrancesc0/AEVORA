@@ -17,7 +17,7 @@ struct MapView: View {
         // markers, so they are buttons that open the card themselves.
         Map(position: $viewModel.cameraPosition, selection: $viewModel.selectedFeature) {
             Annotation("Plaza de España", coordinate: MapViewModel.startCoordinate) {
-                markerButton(for: MapViewModel.startPlace, tint: .accentColor)
+                markerButton(for: MapViewModel.startPlace)
             }
 
             ForEach(viewModel.places) { place in
@@ -52,7 +52,7 @@ struct MapView: View {
         .animation(.default, value: viewModel.selectedPlace)
     }
 
-    private func markerButton(for place: Place, tint: Color) -> some View {
+    private func markerButton(for place: Place, tint: Color? = nil) -> some View {
         Button {
             viewModel.select(place)
         } label: {
