@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The places inside one collection, as cards, with a cover on top, search and category filter.
+/// The places inside one collection, as cards, with the cover on top, search and category filter.
 struct CollectionDetailView: View {
     let collectionID: UUID
     let viewModel: CollectionViewModel
@@ -30,6 +30,7 @@ struct CollectionDetailView: View {
                 ContentUnavailableView("Collection not found", systemImage: "questionmark.folder")
             }
         }
+        .appScreenBackground()
         .navigationDestination(for: PlaceRoute.self) { route in
             PlaceDetailView(route: route, viewModel: viewModel)
         }
@@ -38,20 +39,37 @@ struct CollectionDetailView: View {
         }
     }
 
-    /// The cover on top of the page. Without a cover there is no banner.
-    @ViewBuilder
-    private func banner(for collection: PlaceCollection) -> some View {
-        if let cover = viewModel.coverImage(of: collection) {
-            CollectionCover(image: cover)
-                .frame(height: 200)
+    /// The card on top of the page: the cover, the icon, the name and the number of places.
+    private func header(for collection: PlaceCollection) -> some View {
+        VStack(spacing: 0) {
+            CollectionCover(image: viewModel.coverImage(of: collection), symbol: collection.symbol)
+                .frame(height: 190)
+
+            HStack(spacing: 14) {
+                GradientIcon(systemName: collection.symbol, size: 52)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(collection.name)
+                        .font(.rounded(.title2, weight: .bold))
+                        .lineLimit(2)
+                    Text("^[\(collection.places.count) place](inflect: true)")
+                        .font(.rounded(.subheadline))
+                        .foregroundStyle(.secondary)
+                }
+
+                Spacer(minLength: 0)
+            }
+            .padding(16)
         }
+        .appCard(cornerRadius: 28)
+        .accessibilityElement(children: .combine)
     }
 
     private func content(for collection: PlaceCollection) -> some View {
         let places = viewModel.places(in: collectionID, matching: searchText, category: categoryFilter)
         return ScrollView {
-            VStack(spacing: 0) {
-                banner(for: collection)
+            VStack(spacing: 20) {
+                header(for: collection)
 
                 if collection.places.isEmpty {
                     emptyCollection
@@ -66,18 +84,20 @@ struct CollectionDetailView: View {
                             .buttonStyle(.plain)
                             .contextMenu {
                                 Button(role: .destructive) {
-                                    viewModel.removePlace(id: place.id, from: collectionID)
+                                    withAnimation(.snappy) {
+                                        viewModel.removePlace(id: place.id, from: collectionID)
+                                    }
                                 } label: {
                                     Label("Remove from collection", systemImage: "trash")
                                 }
                             }
                         }
                     }
-                    .padding(16)
+                    .animation(.snappy, value: places.map(\.id))
                 }
             }
+            .padding(16)
         }
-        .background(Color(uiColor: .systemGroupedBackground))
         .searchable(
             text: $searchText,
             placement: .navigationBarDrawer(displayMode: .automatic),
@@ -102,30 +122,27 @@ struct CollectionDetailView: View {
 
     private var emptyCollection: some View {
         ContentUnavailableView {
-            Label("No places yet", systemImage: "mappin.slash")
+            EmptyStateLabel(title: "No places yet", systemImage: "mappin.and.ellipse")
         } description: {
             Text("Add the places you want to remember.")
         } actions: {
             Button("Add places") { showsAddPlace = true }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.appProminent)
+                .padding(.top, 8)
         }
-        .padding(.top, 40)
     }
 
     @ViewBuilder
     private var noResults: some View {
-        Group {
-            if searchText.isEmpty {
-                ContentUnavailableView(
-                    "No places in this category",
-                    systemImage: "line.3.horizontal.decrease.circle",
-                    description: Text("Try another category.")
-                )
-            } else {
-                ContentUnavailableView.search(text: searchText)
+        if searchText.isEmpty {
+            ContentUnavailableView {
+                EmptyStateLabel(title: "No places in this category", systemImage: "line.3.horizontal.decrease")
+            } description: {
+                Text("Try another category.")
             }
+        } else {
+            ContentUnavailableView.search(text: searchText)
         }
-        .padding(.top, 40)
     }
 }
 
@@ -135,5 +152,14 @@ struct CollectionDetailView: View {
         coverStore: InMemoryCoverImageStore())
     NavigationStack {
         CollectionDetailView(collectionID: viewModel.collections[1].id, viewModel: viewModel)
+    }
+}
+
+#Preview("Empty collection") {
+    let viewModel = CollectionViewModel(
+        store: InMemoryCollectionStore(collections: PlaceCollection.previewSamples),
+        coverStore: InMemoryCoverImageStore())
+    NavigationStack {
+        CollectionDetailView(collectionID: viewModel.collections[2].id, viewModel: viewModel)
     }
 }

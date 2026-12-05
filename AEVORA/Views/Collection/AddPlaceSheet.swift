@@ -6,7 +6,13 @@ struct AddPlaceSheet: View {
     let viewModel: CollectionViewModel
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.themePalette) private var theme
     @State private var searchText = ""
+
+    /// How many places the collection has. Changes each time one is added, for the haptic tap.
+    private var placeCount: Int {
+        viewModel.collection(id: collectionID)?.places.count ?? 0
+    }
 
     var body: some View {
         NavigationStack {
@@ -14,24 +20,27 @@ struct AddPlaceSheet: View {
             Group {
                 if places.isEmpty {
                     if searchText.isEmpty {
-                        ContentUnavailableView(
-                            "Nothing left to add",
-                            systemImage: "checkmark.circle",
-                            description: Text("Every available place is already in this collection.")
-                        )
+                        ContentUnavailableView {
+                            EmptyStateLabel(title: "Nothing left to add", systemImage: "checkmark")
+                        } description: {
+                            Text("Every available place is already in this collection.")
+                        }
                     } else {
                         ContentUnavailableView.search(text: searchText)
                     }
                 } else {
                     List(places) { place in
                         Button {
-                            viewModel.add(place, to: collectionID)
+                            withAnimation(.snappy) {
+                                viewModel.add(place, to: collectionID)
+                            }
                         } label: {
                             HStack {
                                 PlaceRow(place: place)
                                 Spacer()
                                 Image(systemName: "plus.circle.fill")
-                                    .foregroundStyle(.tint)
+                                    .font(.title2)
+                                    .foregroundStyle(theme.brandGradient)
                                     .accessibilityHidden(true)
                             }
                         }
@@ -40,6 +49,7 @@ struct AddPlaceSheet: View {
                     }
                 }
             }
+            .appScreenBackground()
             .navigationTitle("Add places")
             .navigationBarTitleDisplayMode(.inline)
             .searchable(text: $searchText, prompt: "Search places")
@@ -48,6 +58,7 @@ struct AddPlaceSheet: View {
                     Button("Done") { dismiss() }
                 }
             }
+            .sensoryFeedback(.success, trigger: placeCount)
         }
     }
 }
