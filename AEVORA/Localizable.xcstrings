@@ -582,6 +582,40 @@
         }
       }
     },
+    "Best beaches nearby" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die besten Strände in der Nähe"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las mejores playas cerca"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les meilleures plages à proximité"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najbolje plaže u blizini"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le spiagge migliori qui vicino"
+          }
+        }
+      }
+    },
     "Cancel" : {
       "localizations" : {
         "de" : {
@@ -3339,6 +3373,40 @@
         }
       }
     },
+    "The assistant is writing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Assistent schreibt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El asistente está escribiendo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'assistant est en train d'écrire"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asistent piše"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'assistente sta scrivendo"
+          }
+        }
+      }
+    },
     "The cover photo could not be saved." : {
       "localizations" : {
         "de" : {
@@ -3509,6 +3577,40 @@
         }
       }
     },
+    "What should I see today?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was sollte ich mir heute ansehen?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué debería ver hoy?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Que voir aujourd'hui ?"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Što vrijedi vidjeti danas?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cosa vale la pena vedere oggi?"
+          }
+        }
+      }
+    },
     "When you search for a place, the text you type and the area of the map you are looking at are sent to Apple to find results. Apple handles this data under its own privacy policy." : {
       "localizations" : {
         "de" : {
@@ -3539,6 +3641,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quando cerchi un luogo, il testo che scrivi e la zona della mappa che stai guardando vengono inviati ad Apple per trovare i risultati. Apple tratta questi dati secondo la propria informativa sulla privacy."
+          }
+        }
+      }
+    },
+    "Where can I eat tapas?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wo kann ich Tapas essen?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Dónde puedo comer tapas?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Où puis-je manger des tapas ?"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gdje mogu jesti tapas?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dove posso mangiare tapas?"
           }
         }
       }

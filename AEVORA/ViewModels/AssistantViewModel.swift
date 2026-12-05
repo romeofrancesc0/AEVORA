@@ -91,6 +91,13 @@ final class AssistantViewModel {
 
     // MARK: - Sending
 
+    /// Asks `question` right away, as if the user had typed it and tapped send.
+    /// Used by the ready-made questions on the empty screen.
+    func ask(_ question: String) {
+        draft = question
+        send()
+    }
+
     func send() {
         let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard canSend else { return }
