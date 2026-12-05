@@ -1,8 +1,10 @@
 import SwiftUI
 
 /// Three bouncing dots in an assistant bubble, shown while a reply is on its way.
+/// With Reduce Motion on, the dots fade instead of bouncing.
 struct TypingIndicator: View {
     @Environment(\.themePalette) private var theme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         HStack {
@@ -11,8 +13,10 @@ struct TypingIndicator: View {
                     Circle()
                         .fill(theme.brand)
                         .frame(width: 8, height: 8)
-                        .phaseAnimator([0.0, -6.0]) { dot, offset in
-                            dot.offset(y: offset)
+                        .phaseAnimator([0.0, 1.0]) { dot, phase in
+                            dot
+                                .offset(y: reduceMotion ? 0 : -6 * phase)
+                                .opacity(reduceMotion ? 1 - 0.6 * phase : 1)
                         } animation: { _ in
                             .easeInOut(duration: 0.4).delay(Double(index) * 0.12)
                         }
