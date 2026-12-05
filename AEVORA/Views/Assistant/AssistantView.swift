@@ -38,9 +38,22 @@ struct AssistantView: View {
             .animation(.easeInOut(duration: 0.25), value: viewModel.currentSessionID)
         }
         .toolbar(viewModel.isHistoryOpen ? .hidden : .automatic, for: .tabBar)
-        .sensoryFeedback(.impact(flexibility: .soft), trigger: viewModel.currentMessages.count)
+        .sensoryFeedback(.impact(flexibility: .soft), trigger: messageProgress) { old, new in
+            // Only for a new message in the same session, not when switching sessions.
+            old.sessionID == new.sessionID && new.count > old.count
+        }
         .sensoryFeedback(.selection, trigger: viewModel.isDictating)
         .onDisappear { viewModel.stopDictation() }
+    }
+
+    /// Which session is shown and how many messages it has, to tell a new message from a session switch.
+    private struct MessageProgress: Equatable {
+        let sessionID: UUID
+        let count: Int
+    }
+
+    private var messageProgress: MessageProgress {
+        MessageProgress(sessionID: viewModel.currentSessionID, count: viewModel.currentMessages.count)
     }
 
     private var chat: some View {
