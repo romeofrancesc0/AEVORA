@@ -6,6 +6,8 @@ struct CheckmarkRow: View {
     let isSelected: Bool
     let action: () -> Void
 
+    @Environment(\.themePalette) private var theme
+
     var body: some View {
         Button(action: action) {
             HStack {
@@ -14,7 +16,7 @@ struct CheckmarkRow: View {
                 if isSelected {
                     Image(systemName: "checkmark")
                         .fontWeight(.semibold)
-                        .foregroundStyle(Color.accentColor)
+                        .foregroundStyle(theme.brand)
                 }
             }
         }

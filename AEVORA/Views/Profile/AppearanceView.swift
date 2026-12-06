@@ -22,6 +22,7 @@ struct AppearanceView: View {
                 }
             }
         }
+        .appScreenBackground()
         .navigationTitle("Appearance")
         .navigationBarTitleDisplayMode(.inline)
     }

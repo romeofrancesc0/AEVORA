@@ -6,11 +6,15 @@ struct PlaceDetailsCard: View {
     let place: Place
     let onClose: () -> Void
 
+    @Environment(\.themePalette) private var theme
+
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .top, spacing: 14) {
+            GradientIcon(systemName: place.category?.systemImage ?? "mappin", size: 52)
+
             VStack(alignment: .leading, spacing: 6) {
                 Text(place.name)
-                    .font(.title2.bold())
+                    .font(.rounded(.title2, weight: .bold))
 
                 if let category = place.category {
                     Label {
@@ -18,8 +22,8 @@ struct PlaceDetailsCard: View {
                     } icon: {
                         Image(systemName: category.systemImage)
                     }
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.tint)
+                    .font(.rounded(.subheadline, weight: .semibold))
+                    .foregroundStyle(theme.brand)
                 }
 
                 if let address = place.address {
@@ -40,8 +44,7 @@ struct PlaceDetailsCard: View {
             .accessibilityLabel("Close")
         }
         .padding(16)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20))
-        .shadow(color: .black.opacity(0.12), radius: 8, y: 2)
+        .appCard(cornerRadius: 24)
         .padding(.horizontal, 16)
         .padding(.bottom, 8)
     }
@@ -52,5 +55,5 @@ struct PlaceDetailsCard: View {
         Spacer()
         PlaceDetailsCard(place: PreviewPlaceSearcher.samplePlaces[0]) {}
     }
-    .background(Color.gray.opacity(0.2))
+    .background { AppBackground() }
 }

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Content of a Profile row: an icon, a title and, when there is one, the current value.
+/// Content of a Profile row: a gradient icon, a title and, when there is one, the current value.
 struct SettingsRowLabel: View {
     let title: LocalizedStringKey
     let systemImage: String
@@ -23,11 +23,10 @@ struct SettingsRowLabel: View {
     var body: some View {
         HStack {
             textLayout {
-                Label {
+                HStack(spacing: 12) {
+                    GradientIcon(systemName: systemImage, size: 30)
                     Text(title)
-                } icon: {
-                    Image(systemName: systemImage)
-                        .foregroundStyle(Color.accentColor)
+                        .font(.rounded(.body))
                 }
 
                 if !isStacked {
@@ -50,8 +49,9 @@ struct SettingsRowLabel: View {
 #Preview {
     List {
         SettingsRowLabel(title: "Language", systemImage: "globe", value: Text(verbatim: "English"))
-        SettingsRowLabel(title: "Privacy Policy", systemImage: "hand.raised")
+        SettingsRowLabel(title: "Privacy Policy", systemImage: "hand.raised.fill")
     }
+    .appScreenBackground()
 }
 
 #Preview("Largest text") {
