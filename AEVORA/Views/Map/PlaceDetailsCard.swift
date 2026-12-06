@@ -54,3 +54,14 @@ struct PlaceDetailsCard: View {
     }
     .background { AppBackground() }
 }
+
+#Preview("Without category") {
+    VStack {
+        Spacer()
+        PlaceDetailsCard(
+            place: Place(name: "Autoescuela Alcaravaneras", address: nil, latitude: 28.13, longitude: -15.43)
+        ) {}
+    }
+    .background { AppBackground() }
+    .preferredColorScheme(.dark)
+}
