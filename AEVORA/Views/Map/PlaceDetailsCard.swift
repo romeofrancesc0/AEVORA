@@ -16,14 +16,11 @@ struct PlaceDetailsCard: View {
                 Text(place.name)
                     .font(.rounded(.title2, weight: .bold))
 
+                // Text only: the big icon on the left already shows the category.
                 if let category = place.category {
-                    Label {
-                        Text(category.title)
-                    } icon: {
-                        Image(systemName: category.systemImage)
-                    }
-                    .font(.rounded(.subheadline, weight: .semibold))
-                    .foregroundStyle(theme.brand)
+                    Text(category.title)
+                        .font(.rounded(.subheadline, weight: .semibold))
+                        .foregroundStyle(theme.brand)
                 }
 
                 if let address = place.address {
