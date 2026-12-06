@@ -3,8 +3,14 @@ import SwiftUI
 /// Round pin for our own places on the map, like the start point and the search results.
 /// It is drawn by us, not by MapKit, so that tapping it can open the details card.
 struct PlaceMarker: View {
-    /// The fill color. Without one, the pin uses the theme gradient.
-    var tint: Color?
+    enum Kind {
+        /// The start point, filled with the theme's main gradient.
+        case start
+        /// A search result, filled with the accent gradient so it never looks like the start point.
+        case result
+    }
+
+    var kind: Kind = .result
 
     @Environment(\.themePalette) private var theme
 
@@ -13,7 +19,7 @@ struct PlaceMarker: View {
             .font(.headline)
             .foregroundStyle(.white)
             .frame(width: 32, height: 32)
-            .background(tint.map(AnyShapeStyle.init) ?? AnyShapeStyle(theme.brandGradient), in: Circle())
+            .background(kind == .start ? theme.brandGradient : theme.accentGradient, in: Circle())
             .overlay(Circle().stroke(.white, lineWidth: 2))
             .shadow(color: .black.opacity(0.25), radius: 3, y: 1)
     }
@@ -21,8 +27,17 @@ struct PlaceMarker: View {
 
 #Preview {
     HStack(spacing: 24) {
-        PlaceMarker()
-        PlaceMarker(tint: .red)
+        PlaceMarker(kind: .start)
+        PlaceMarker(kind: .result)
     }
     .padding()
+}
+
+#Preview("Volcano") {
+    HStack(spacing: 24) {
+        PlaceMarker(kind: .start)
+        PlaceMarker(kind: .result)
+    }
+    .padding()
+    .environment(\.themePalette, .volcano)
 }
