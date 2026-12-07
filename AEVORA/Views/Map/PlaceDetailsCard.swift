@@ -16,14 +16,11 @@ struct PlaceDetailsCard: View {
                 Text(place.name)
                     .font(.rounded(.title2, weight: .bold))
 
+                // Text only: the big icon on the left already shows the category.
                 if let category = place.category {
-                    Label {
-                        Text(category.title)
-                    } icon: {
-                        Image(systemName: category.systemImage)
-                    }
-                    .font(.rounded(.subheadline, weight: .semibold))
-                    .foregroundStyle(theme.brand)
+                    Text(category.title)
+                        .font(.rounded(.subheadline, weight: .semibold))
+                        .foregroundStyle(theme.brand)
                 }
 
                 if let address = place.address {
@@ -56,4 +53,15 @@ struct PlaceDetailsCard: View {
         PlaceDetailsCard(place: PreviewPlaceSearcher.samplePlaces[0]) {}
     }
     .background { AppBackground() }
+}
+
+#Preview("Without category") {
+    VStack {
+        Spacer()
+        PlaceDetailsCard(
+            place: Place(name: "Autoescuela Alcaravaneras", address: nil, latitude: 28.13, longitude: -15.43)
+        ) {}
+    }
+    .background { AppBackground() }
+    .preferredColorScheme(.dark)
 }
