@@ -17,13 +17,16 @@ final class MapViewModel {
     /// Plaza de España, Las Palmas de Gran Canaria.
     static let startCoordinate = CLLocationCoordinate2D(latitude: 28.13447, longitude: -15.43509)
 
-    /// The start point as a place, so its marker opens the details card like a search result.
-    static let startPlace = Place(
+    /// Used for the start point until the catalog is read, or if it cannot be read.
+    private static let plainStartPlace = Place(
         name: "Plaza de España",
         address: "Plaza de España, Las Palmas de Gran Canaria",
         latitude: startCoordinate.latitude,
         longitude: startCoordinate.longitude
     )
+
+    /// The catalog id of the start point.
+    private static let startPlaceID = "plaza-de-espana"
 
     /// Text typed in the search bar. Clearing it also clears the results.
     var searchText = "" {
@@ -33,6 +36,9 @@ final class MapViewModel {
             }
         }
     }
+
+    /// The start point as a place, so its marker opens the details card like a search result.
+    private(set) var startPlace = MapViewModel.plainStartPlace
 
     var cameraPosition: MapCameraPosition = .region(MapViewModel.startRegion)
 
@@ -55,6 +61,7 @@ final class MapViewModel {
     private var searchTask: Task<Void, Never>?
     private var addressTask: Task<Void, Never>?
     private let searcher: PlaceSearching
+    private let catalog: PlaceCataloging
 
     private static let startRegion = MKCoordinateRegion(
         center: startCoordinate,
@@ -65,8 +72,12 @@ final class MapViewModel {
     /// Smallest space kept around the results, in metres.
     private static let minimumMarginInMeters: Double = 1000
 
-    init(searcher: PlaceSearching = MapKitPlaceSearcher()) {
+    init(
+        searcher: PlaceSearching = MapKitPlaceSearcher(),
+        catalog: PlaceCataloging = BundledPlaceCatalog()
+    ) {
         self.searcher = searcher
+        self.catalog = catalog
     }
 
     /// The places to show as markers, or none when there are no results.
@@ -75,6 +86,15 @@ final class MapViewModel {
             return places
         }
         return []
+    }
+
+    /// Reads the catalog the first time the map appears. The map also works without it.
+    func loadCatalog() {
+        guard startPlace.catalogPlace == nil,
+              let places = try? catalog.allPlaces(),
+              let start = places.first(where: { $0.id == MapViewModel.startPlaceID })
+        else { return }
+        startPlace = Place(start)
     }
 
     func updateVisibleRegion(_ region: MKCoordinateRegion) {

@@ -7,6 +7,12 @@ struct PlaceDetailsCard: View {
     let onClose: () -> Void
 
     @Environment(\.themePalette) private var theme
+    @Environment(\.locale) private var locale
+
+    /// The language chosen in the app, for the descriptions of the catalog.
+    private var language: AppLanguage {
+        locale.language.languageCode.flatMap { AppLanguage(rawValue: $0.identifier) } ?? .device
+    }
 
     var body: some View {
         HStack(alignment: .top, spacing: 14) {
@@ -27,6 +33,12 @@ struct PlaceDetailsCard: View {
                     Label(address, systemImage: "mappin.and.ellipse")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
+                }
+
+                if let summary = place.catalogPlace?.summary(in: language), !summary.isEmpty {
+                    Text(verbatim: summary)
+                        .font(.subheadline)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -51,6 +63,24 @@ struct PlaceDetailsCard: View {
     VStack {
         Spacer()
         PlaceDetailsCard(place: PreviewPlaceSearcher.samplePlaces[0]) {}
+    }
+    .background { AppBackground() }
+}
+
+#Preview("From the catalog") {
+    let beach = CatalogPlace(
+        id: "playa-de-las-canteras",
+        name: "Playa de Las Canteras",
+        category: .beach,
+        latitude: 28.1393,
+        longitude: -15.4364,
+        address: "Paseo de Las Canteras",
+        featured: true,
+        summary: ["en": "The city beach, about three kilometres of golden sand protected by a natural reef."]
+    )
+    VStack {
+        Spacer()
+        PlaceDetailsCard(place: Place(beach)) {}
     }
     .background { AppBackground() }
 }

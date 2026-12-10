@@ -9,6 +9,8 @@ struct Place: Identifiable, Hashable {
     var category: PlaceCategory? = nil
     let latitude: Double
     let longitude: Double
+    /// The catalog entry, when the place comes from our catalog. It holds the description.
+    var catalogPlace: CatalogPlace? = nil
 
     var coordinate: CLLocationCoordinate2D {
         CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
