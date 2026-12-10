@@ -25,7 +25,7 @@ final class MapViewModel {
         longitude: startCoordinate.longitude
     )
 
-    /// The catalog id of the start point.
+    /// The catalog id of the start point, which already has its own marker.
     private static let startPlaceID = "plaza-de-espana"
 
     /// Text typed in the search bar. Clearing it also clears the results.
@@ -62,6 +62,7 @@ final class MapViewModel {
     private var addressTask: Task<Void, Never>?
     private let searcher: PlaceSearching
     private let catalog: PlaceCataloging
+    private var catalogPins: [Place] = []
 
     private static let startRegion = MKCoordinateRegion(
         center: startCoordinate,
@@ -80,6 +81,14 @@ final class MapViewModel {
         self.catalog = catalog
     }
 
+    /// The featured places of the catalog. They are shown until the user searches.
+    var featuredPlaces: [Place] {
+        if case .idle = searchState {
+            return catalogPins
+        }
+        return []
+    }
+
     /// The places to show as markers, or none when there are no results.
     var places: [Place] {
         if case .results(let places) = searchState {
@@ -90,11 +99,13 @@ final class MapViewModel {
 
     /// Reads the catalog the first time the map appears. The map also works without it.
     func loadCatalog() {
-        guard startPlace.catalogPlace == nil,
-              let places = try? catalog.allPlaces(),
-              let start = places.first(where: { $0.id == MapViewModel.startPlaceID })
-        else { return }
-        startPlace = Place(start)
+        guard catalogPins.isEmpty, let places = try? catalog.allPlaces() else { return }
+        if let start = places.first(where: { $0.id == MapViewModel.startPlaceID }) {
+            startPlace = Place(start)
+        }
+        catalogPins = places
+            .filter { $0.featured && $0.id != MapViewModel.startPlaceID }
+            .map { Place($0) }
     }
 
     func updateVisibleRegion(_ region: MKCoordinateRegion) {
