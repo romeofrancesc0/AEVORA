@@ -1,0 +1,39 @@
+import CoreLocation
+import Foundation
+
+/// A place of our own catalog: a landmark, a museum, a beach... chosen and described by the team.
+///
+/// The catalog is the file `Resources/CatalogPlaces.json`: a list of these places.
+/// To add a place, add an entry to that file with these fields:
+/// - `id`: stable identifier in lowercase with hyphens. A saved place in a collection uses the same id.
+/// - `name`: the name as written on the street, the same in every language.
+/// - `category`: one of the raw values of `PlaceCategory`, like `landmark` or `beach`.
+/// - `latitude`, `longitude`: check them on Apple Maps, the pin must land on the place.
+/// - `address`: a short address or the neighbourhood.
+/// - `featured`: `true` for the few places shown on the map before the user searches or filters.
+/// - `summary`: one or two sentences in every app language (`en`, `it`, `fr`, `hr`, `de`, `es`).
+struct CatalogPlace: Identifiable, Codable, Hashable {
+    let id: String
+    let name: String
+    let category: PlaceCategory
+    let latitude: Double
+    let longitude: Double
+    let address: String
+    let featured: Bool
+    /// Short description by language code. Use `summary(in:)` to read it.
+    let summary: [String: String]
+
+    var coordinate: CLLocationCoordinate2D {
+        CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
+    }
+
+    /// The description in `language`. If it is missing, the English one.
+    func summary(in language: AppLanguage) -> String {
+        summary[language.rawValue] ?? summary[AppLanguage.english.rawValue] ?? ""
+    }
+
+    /// True when `query` appears in the name or in the address (ignoring case and accents).
+    func matches(_ query: String) -> Bool {
+        name.localizedStandardContains(query) || address.localizedStandardContains(query)
+    }
+}

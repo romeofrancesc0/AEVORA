@@ -1,0 +1,308 @@
+[
+  {
+    "id": "plaza-de-espana",
+    "name": "Plaza de España",
+    "category": "landmark",
+    "latitude": 28.13447,
+    "longitude": -15.43509,
+    "address": "Plaza de España, Las Palmas de Gran Canaria",
+    "featured": true,
+    "summary": {
+      "en": "A wide square close to the sea and a popular meeting point in the city.",
+      "it": "Un'ampia piazza vicino al mare e un punto d'incontro molto amato in città.",
+      "fr": "Une grande place proche de la mer, point de rendez-vous très apprécié de la ville.",
+      "hr": "Prostrani trg blizu mora i omiljeno mjesto susreta u gradu.",
+      "de": "Ein weiter Platz nahe am Meer und ein beliebter Treffpunkt der Stadt.",
+      "es": "Una amplia plaza cerca del mar y un punto de encuentro muy popular de la ciudad."
+    }
+  },
+  {
+    "id": "catedral-de-santa-ana",
+    "name": "Catedral de Santa Ana",
+    "category": "landmark",
+    "latitude": 28.1008,
+    "longitude": -15.41472,
+    "address": "Plaza de Santa Ana, Vegueta",
+    "featured": true,
+    "summary": {
+      "en": "The main cathedral of the Canary Islands, in the heart of Vegueta. It took several centuries to build, and you can climb its tower for views of the city.",
+      "it": "La cattedrale principale delle Canarie, nel cuore di Vegueta. Ci sono voluti diversi secoli per costruirla e si può salire sulla torre per vedere la città dall'alto.",
+      "fr": "La principale cathédrale des îles Canaries, au cœur de Vegueta. Sa construction a pris plusieurs siècles et on peut monter dans sa tour pour voir la ville d'en haut.",
+      "hr": "Glavna katedrala Kanarskih otoka, u srcu Veguete. Gradila se nekoliko stoljeća, a na toranj se može popeti radi pogleda na grad.",
+      "de": "Die Hauptkathedrale der Kanarischen Inseln, im Herzen von Vegueta. Ihr Bau dauerte mehrere Jahrhunderte, und man kann auf den Turm steigen und die Stadt von oben sehen.",
+      "es": "La catedral principal de las islas Canarias, en el corazón de Vegueta. Su construcción duró varios siglos y se puede subir a su torre para ver la ciudad desde arriba."
+    }
+  },
+  {
+    "id": "casa-de-colon",
+    "name": "Casa de Colón",
+    "category": "museum",
+    "latitude": 28.10155,
+    "longitude": -15.41408,
+    "address": "Calle Colón, Vegueta",
+    "featured": true,
+    "summary": {
+      "en": "A museum in old Canarian houses in Vegueta, about Christopher Columbus and the first voyages to America.",
+      "it": "Un museo in antiche case canarie a Vegueta, dedicato a Cristoforo Colombo e ai primi viaggi verso l'America.",
+      "fr": "Un musée installé dans d'anciennes maisons canariennes de Vegueta, consacré à Christophe Colomb et aux premiers voyages vers l'Amérique.",
+      "hr": "Muzej u starim kanarskim kućama u Vegueti, posvećen Kristofu Kolumbu i prvim putovanjima u Ameriku.",
+      "de": "Ein Museum in alten kanarischen Häusern in Vegueta, das Christoph Kolumbus und den ersten Reisen nach Amerika gewidmet ist.",
+      "es": "Un museo en antiguas casas canarias de Vegueta, dedicado a Cristóbal Colón y a los primeros viajes a América."
+    }
+  },
+  {
+    "id": "caam",
+    "name": "Centro Atlántico de Arte Moderno",
+    "category": "museum",
+    "latitude": 28.10093,
+    "longitude": -15.41351,
+    "address": "Calle los Balcones, Vegueta",
+    "featured": false,
+    "summary": {
+      "en": "The Atlantic Center of Modern Art, a contemporary art museum in Vegueta.",
+      "it": "Il Centro Atlantico di Arte Moderna, un museo di arte contemporanea a Vegueta.",
+      "fr": "Le Centre atlantique d'art moderne, un musée d'art contemporain à Vegueta.",
+      "hr": "Atlantski centar moderne umjetnosti, muzej suvremene umjetnosti u Vegueti.",
+      "de": "Das Atlantische Zentrum für moderne Kunst, ein Museum für zeitgenössische Kunst in Vegueta.",
+      "es": "El Centro Atlántico de Arte Moderno, un museo de arte contemporáneo en Vegueta."
+    }
+  },
+  {
+    "id": "museo-canario",
+    "name": "Museo Canario",
+    "category": "museum",
+    "latitude": 28.09969,
+    "longitude": -15.4153,
+    "address": "Calle Doctor Verneau, Vegueta",
+    "featured": false,
+    "summary": {
+      "en": "A museum about the first inhabitants of the islands before the Spanish conquest, with a large archaeological collection.",
+      "it": "Un museo sui primi abitanti delle isole prima della conquista spagnola, con una grande collezione archeologica.",
+      "fr": "Un musée sur les premiers habitants des îles avant la conquête espagnole, avec une grande collection archéologique.",
+      "hr": "Muzej o prvim stanovnicima otoka prije španjolskog osvajanja, s bogatom arheološkom zbirkom.",
+      "de": "Ein Museum über die ersten Bewohner der Inseln vor der spanischen Eroberung, mit einer großen archäologischen Sammlung.",
+      "es": "Un museo sobre los primeros habitantes de las islas antes de la conquista española, con una gran colección arqueológica."
+    }
+  },
+  {
+    "id": "ermita-de-san-antonio-abad",
+    "name": "Ermita de San Antonio Abad",
+    "category": "landmark",
+    "latitude": 28.1017,
+    "longitude": -15.41367,
+    "address": "Plaza del Espíritu Santo, Vegueta",
+    "featured": false,
+    "summary": {
+      "en": "A small chapel in Vegueta where, according to tradition, Columbus prayed before sailing to America.",
+      "it": "Una piccola cappella a Vegueta dove, secondo la tradizione, Colombo pregò prima di partire per l'America.",
+      "fr": "Une petite chapelle de Vegueta où, selon la tradition, Colomb a prié avant de partir pour l'Amérique.",
+      "hr": "Mala kapela u Vegueti u kojoj se, prema predaji, Kolumbo molio prije polaska u Ameriku.",
+      "de": "Eine kleine Kapelle in Vegueta, in der Kolumbus der Überlieferung nach vor seiner Reise nach Amerika gebetet haben soll.",
+      "es": "Una pequeña ermita en Vegueta donde, según la tradición, Colón rezó antes de partir hacia América."
+    }
+  },
+  {
+    "id": "teatro-perez-galdos",
+    "name": "Teatro Pérez Galdós",
+    "category": "landmark",
+    "latitude": 28.1034,
+    "longitude": -15.41387,
+    "address": "Plaza de Stagno, Triana",
+    "featured": true,
+    "summary": {
+      "en": "A 19th-century theatre in Triana, named after the writer Benito Pérez Galdós, who was born in the city.",
+      "it": "Un teatro dell'Ottocento a Triana, intitolato allo scrittore Benito Pérez Galdós, nato in città.",
+      "fr": "Un théâtre du XIXe siècle à Triana, qui porte le nom de l'écrivain Benito Pérez Galdós, né dans la ville.",
+      "hr": "Kazalište iz 19. stoljeća u Triani, nazvano po piscu Benitu Pérezu Galdósu, rođenom u gradu.",
+      "de": "Ein Theater aus dem 19. Jahrhundert in Triana, benannt nach dem in der Stadt geborenen Schriftsteller Benito Pérez Galdós.",
+      "es": "Un teatro del siglo XIX en Triana, que lleva el nombre del escritor Benito Pérez Galdós, nacido en la ciudad."
+    }
+  },
+  {
+    "id": "castillo-de-la-luz",
+    "name": "Castillo de la Luz",
+    "category": "landmark",
+    "latitude": 28.14856,
+    "longitude": -15.42475,
+    "address": "Puerto de la Luz",
+    "featured": true,
+    "summary": {
+      "en": "A fortress built at the end of the 15th century to defend the port from pirates. Today it is a cultural centre.",
+      "it": "Una fortezza costruita alla fine del Quattrocento per difendere il porto dai pirati. Oggi è un centro culturale.",
+      "fr": "Une forteresse construite à la fin du XVe siècle pour défendre le port des pirates. Aujourd'hui, c'est un centre culturel.",
+      "hr": "Tvrđava izgrađena krajem 15. stoljeća radi obrane luke od gusara. Danas je kulturni centar.",
+      "de": "Eine Festung, die Ende des 15. Jahrhunderts zum Schutz des Hafens vor Piraten gebaut wurde. Heute ist sie ein Kulturzentrum.",
+      "es": "Una fortaleza construida a finales del siglo XV para defender el puerto de los piratas. Hoy es un centro cultural."
+    }
+  },
+  {
+    "id": "parque-santa-catalina",
+    "name": "Parque Santa Catalina",
+    "category": "nature",
+    "latitude": 28.14055,
+    "longitude": -15.43061,
+    "address": "Puerto de la Luz",
+    "featured": false,
+    "summary": {
+      "en": "A lively park near Las Canteras beach, with cafés and street shows.",
+      "it": "Un parco vivace vicino alla spiaggia di Las Canteras, con caffè e spettacoli di strada.",
+      "fr": "Un parc animé près de la plage de Las Canteras, avec des cafés et des spectacles de rue.",
+      "hr": "Živahan park blizu plaže Las Canteras, s kafićima i uličnim predstavama.",
+      "de": "Ein lebhafter Park nahe dem Strand Las Canteras, mit Cafés und Straßenshows.",
+      "es": "Un parque animado cerca de la playa de Las Canteras, con cafés y espectáculos callejeros."
+    }
+  },
+  {
+    "id": "museo-elder",
+    "name": "Museo Elder de la Ciencia",
+    "category": "museum",
+    "latitude": 28.14141,
+    "longitude": -15.42971,
+    "address": "Parque Santa Catalina",
+    "featured": false,
+    "summary": {
+      "en": "A science and technology museum with hands-on exhibits for all ages, in a former port building.",
+      "it": "Un museo di scienza e tecnologia con esperienze interattive per tutte le età, in un ex edificio del porto.",
+      "fr": "Un musée des sciences et des techniques avec des expériences interactives pour tous les âges, dans un ancien bâtiment du port.",
+      "hr": "Muzej znanosti i tehnologije s interaktivnim izlošcima za sve uzraste, u bivšoj lučkoj zgradi.",
+      "de": "Ein Wissenschafts- und Technikmuseum mit Mitmachstationen für alle Altersgruppen, in einem ehemaligen Hafengebäude.",
+      "es": "Un museo de ciencia y tecnología con experiencias interactivas para todas las edades, en un antiguo edificio del puerto."
+    }
+  },
+  {
+    "id": "playa-de-las-canteras",
+    "name": "Playa de Las Canteras",
+    "category": "beach",
+    "latitude": 28.14431,
+    "longitude": -15.43228,
+    "address": "Paseo de Las Canteras",
+    "featured": true,
+    "summary": {
+      "en": "A 3 km city beach, protected by a natural reef called La Barra, with a long seafront promenade.",
+      "it": "Una spiaggia urbana di 3 km, protetta da una barriera naturale chiamata La Barra, con un lungo lungomare.",
+      "fr": "Une plage urbaine de 3 km, protégée par une barrière naturelle appelée La Barra, avec une longue promenade en bord de mer.",
+      "hr": "Gradska plaža duga 3 km, zaštićena prirodnim grebenom zvanim La Barra, s dugom šetnicom uz more.",
+      "de": "Ein 3 km langer Stadtstrand, geschützt durch ein natürliches Riff namens La Barra, mit einer langen Strandpromenade.",
+      "es": "Una playa urbana de 3 km, protegida por un arrecife natural llamado La Barra, con un largo paseo marítimo."
+    }
+  },
+  {
+    "id": "playa-de-las-alcaravaneras",
+    "name": "Playa de las Alcaravaneras",
+    "category": "beach",
+    "latitude": 28.13047,
+    "longitude": -15.42931,
+    "address": "Avenida Marítima",
+    "featured": false,
+    "summary": {
+      "en": "A calm city beach next to the port, popular with local people.",
+      "it": "Una spiaggia cittadina tranquilla vicino al porto, molto frequentata dagli abitanti del posto.",
+      "fr": "Une plage urbaine calme près du port, appréciée des habitants.",
+      "hr": "Mirna gradska plaža pokraj luke, omiljena među mještanima.",
+      "de": "Ein ruhiger Stadtstrand neben dem Hafen, beliebt bei den Einheimischen.",
+      "es": "Una playa urbana tranquila junto al puerto, muy frecuentada por la gente de la ciudad."
+    }
+  },
+  {
+    "id": "parque-doramas",
+    "name": "Parque Doramas",
+    "category": "nature",
+    "latitude": 28.12051,
+    "longitude": -15.43006,
+    "address": "Calle León y Castillo",
+    "featured": false,
+    "summary": {
+      "en": "A large green park near the sea, next to Pueblo Canario.",
+      "it": "Un grande parco verde vicino al mare, accanto al Pueblo Canario.",
+      "fr": "Un grand parc verdoyant près de la mer, à côté du Pueblo Canario.",
+      "hr": "Veliki zeleni park blizu mora, pokraj sela Pueblo Canario.",
+      "de": "Ein großer grüner Park in Meeresnähe, neben dem Pueblo Canario.",
+      "es": "Un gran parque verde cerca del mar, junto al Pueblo Canario."
+    }
+  },
+  {
+    "id": "pueblo-canario",
+    "name": "Pueblo Canario",
+    "category": "landmark",
+    "latitude": 28.1207,
+    "longitude": -15.42714,
+    "address": "Parque Doramas",
+    "featured": true,
+    "summary": {
+      "en": "A village built in the 20th century in the traditional Canarian style, designed by the painter Néstor Martín-Fernández de la Torre. It has craft shops and folk shows.",
+      "it": "Un villaggio costruito nel Novecento in stile tradizionale canario, progettato dal pittore Néstor Martín-Fernández de la Torre. Ha negozi di artigianato e spettacoli folcloristici.",
+      "fr": "Un village construit au XXe siècle dans le style traditionnel canarien, conçu par le peintre Néstor Martín-Fernández de la Torre. On y trouve des boutiques d'artisanat et des spectacles folkloriques.",
+      "hr": "Selo izgrađeno u 20. stoljeću u tradicionalnom kanarskom stilu, prema nacrtima slikara Néstora Martína-Fernándeza de la Torrea. Ima trgovine rukotvorina i folklorne priredbe.",
+      "de": "Ein im 20. Jahrhundert im traditionellen kanarischen Stil erbautes Dorf, entworfen vom Maler Néstor Martín-Fernández de la Torre. Es gibt Kunsthandwerksläden und Folkloreveranstaltungen.",
+      "es": "Un pueblo construido en el siglo XX con el estilo tradicional canario, diseñado por el pintor Néstor Martín-Fernández de la Torre. Tiene tiendas de artesanía y espectáculos folclóricos."
+    }
+  },
+  {
+    "id": "parque-san-telmo",
+    "name": "Parque San Telmo",
+    "category": "nature",
+    "latitude": 28.10867,
+    "longitude": -15.4168,
+    "address": "Triana",
+    "featured": false,
+    "summary": {
+      "en": "A small historic park near Triana, with a modernist kiosk and a chapel.",
+      "it": "Un piccolo parco storico vicino a Triana, con un chiosco modernista e una cappella.",
+      "fr": "Un petit parc historique près de Triana, avec un kiosque moderniste et une chapelle.",
+      "hr": "Mali povijesni park blizu Triane, s modernističkim kioskom i kapelom.",
+      "de": "Ein kleiner historischer Park nahe Triana, mit einem modernistischen Pavillon und einer Kapelle.",
+      "es": "Un pequeño parque histórico cerca de Triana, con un quiosco modernista y una ermita."
+    }
+  },
+  {
+    "id": "mercado-de-vegueta",
+    "name": "Mercado de Vegueta",
+    "category": "food",
+    "latitude": 28.10254,
+    "longitude": -15.41349,
+    "address": "Calle Mendizábal, Vegueta",
+    "featured": false,
+    "summary": {
+      "en": "A historic market in Vegueta with fresh local fruit, fish and cheese.",
+      "it": "Un mercato storico a Vegueta con frutta, pesce e formaggi freschi del posto.",
+      "fr": "Un marché historique de Vegueta avec des fruits, du poisson et des fromages frais de la région.",
+      "hr": "Povijesna tržnica u Vegueti sa svježim lokalnim voćem, ribom i sirom.",
+      "de": "Ein historischer Markt in Vegueta mit frischem Obst, Fisch und Käse aus der Region.",
+      "es": "Un mercado histórico en Vegueta con fruta, pescado y queso frescos de la zona."
+    }
+  },
+  {
+    "id": "mercado-del-puerto",
+    "name": "Mercado del Puerto",
+    "category": "food",
+    "latitude": 28.14774,
+    "longitude": -15.42932,
+    "address": "Calle Albareda, Puerto de la Luz",
+    "featured": false,
+    "summary": {
+      "en": "A market near the port with food stalls and typical Canarian dishes.",
+      "it": "Un mercato vicino al porto con banchi di cibo e piatti tipici canari.",
+      "fr": "Un marché près du port avec des stands de nourriture et des plats typiques des Canaries.",
+      "hr": "Tržnica blizu luke sa štandovima s hranom i tipičnim kanarskim jelima.",
+      "de": "Ein Markt in Hafennähe mit Essensständen und typischen kanarischen Gerichten.",
+      "es": "Un mercado cerca del puerto con puestos de comida y platos típicos canarios."
+    }
+  },
+  {
+    "id": "calle-mayor-de-triana",
+    "name": "Calle Mayor de Triana",
+    "category": "shopping",
+    "latitude": 28.10425,
+    "longitude": -15.41536,
+    "address": "Triana",
+    "featured": false,
+    "summary": {
+      "en": "The main pedestrian shopping street of the city, with modernist buildings.",
+      "it": "La principale via pedonale dello shopping della città, con edifici modernisti.",
+      "fr": "La principale rue piétonne commerçante de la ville, bordée d'édifices modernistes.",
+      "hr": "Glavna pješačka trgovačka ulica u gradu, s modernističkim zgradama.",
+      "de": "Die wichtigste Fußgängerzone zum Einkaufen der Stadt, mit modernistischen Gebäuden.",
+      "es": "La principal calle peatonal de compras de la ciudad, con edificios modernistas."
+    }
+  }
+]
