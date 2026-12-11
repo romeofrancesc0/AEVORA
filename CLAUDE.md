@@ -18,7 +18,7 @@ A tourist app with a bottom tab bar. Each tab has one specific function:
 
 Tab order in the bar: Map, Collection, Assistant, Profile. There is no separate Search tab: searching happens through the search bar on the Map tab.
 
-Current state: the project skeleton exists. Map shows a real Apple Maps view with a marker on Plaza de España and a search bar at the top (the bar only collects the text for now; the actual place search is not implemented yet). Collection, Assistant and Profile are "Coming soon" placeholders.
+Current state: all four tabs work. Map searches places with Apple Maps, shows the featured places of our own catalog (`Resources/CatalogPlaces.json`) and opens a card with the category, the address and, for catalog places, a short description in the app language. Collection saves the user's lists of places and cover photos on the device; places are picked from a fixed sample list, not from the map yet. Assistant has the full chat screen, but answers with a sample reply (`MockAssistantService`) until the PC is connected. Profile has language, appearance (mode and theme), About and the privacy policy. The shared design system is in `AEVORA/Theme`.
 
 ## 2. Technology
 
