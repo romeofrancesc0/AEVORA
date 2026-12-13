@@ -63,6 +63,8 @@ struct MapView: View {
                 } onClose: {
                     viewModel.closeDetails()
                 }
+                // A new place starts with a small card, even if the last one was pulled up.
+                .id(place.id)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
