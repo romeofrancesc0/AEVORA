@@ -3577,6 +3577,40 @@
         }
       }
     },
+    "The map asks for your position the first time you open it, to show where you are. It is used only while the app is open and the app does not save it. If you do not allow it, the map starts in Las Palmas de Gran Canaria." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Karte fragt beim ersten Öffnen nach deinem Standort, um dir zu zeigen, wo du bist. Er wird nur genutzt, solange die App geöffnet ist, und die App speichert ihn nicht. Wenn du es nicht erlaubst, startet die Karte in Las Palmas de Gran Canaria."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El mapa pide tu ubicación la primera vez que lo abres, para mostrarte dónde estás. Solo se usa mientras la app está abierta y la app no la guarda. Si no lo permites, el mapa empieza en Las Palmas de Gran Canaria."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La carte demande votre position la première fois que vous l'ouvrez, pour vous montrer où vous êtes. Elle n'est utilisée que lorsque l'app est ouverte et l'app ne l'enregistre pas. Si vous ne l'autorisez pas, la carte s'ouvre sur Las Palmas de Gran Canaria."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karta traži tvoju lokaciju kad je prvi put otvoriš, da ti pokaže gdje se nalaziš. Koristi se samo dok je aplikacija otvorena i aplikacija je ne sprema. Ako to ne dopustiš, karta se otvara u Las Palmas de Gran Canaria."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La mappa chiede la tua posizione la prima volta che la apri, per mostrarti dove ti trovi. Viene usata solo mentre l'app è aperta e l'app non la salva. Se non la consenti, la mappa parte da Las Palmas de Gran Canaria."
+          }
+        }
+      }
+    },
     "Theme" : {
       "localizations" : {
         "de" : {
@@ -3947,6 +3981,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le tue collezioni e le foto di copertina che scegli vengono salvate solo su questo iPhone. L'app vede solo le foto che scegli tu."
+          }
+        }
+      }
+    },
+    "Your position" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Standort"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu ubicación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre position"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tvoja lokacija"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tua posizione"
           }
         }
       }
