@@ -37,6 +37,8 @@ struct CollectionView: View {
                     }
                 }
         }
+        // The map can add places while this tab is hidden, so read them again each time it shows.
+        .onAppear { viewModel.reload() }
         .sheet(item: $editorMode) { mode in
             switch mode {
             case .create:

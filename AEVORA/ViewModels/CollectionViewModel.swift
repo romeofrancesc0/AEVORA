@@ -68,14 +68,19 @@ final class CollectionViewModel {
         self.coverStore = coverStore
         // Without the catalog the collections still work: there is just nothing to add from it.
         self.catalog = (try? catalog.allPlaces())?.map(SavedPlace.init) ?? []
+        reload()
+    }
+
+    // MARK: - Reading
+
+    /// Reads the collections again from the device. The map can save places in them too.
+    func reload() {
         do {
             collections = try store.load()
         } catch {
             storageProblem = .read
         }
     }
-
-    // MARK: - Reading
 
     /// Collections after search, filter and sorting.
     var visibleCollections: [PlaceCollection] {
