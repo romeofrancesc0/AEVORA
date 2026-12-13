@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Le quattro sezioni della barra in basso.
+/// The four sections of the tab bar.
 enum AppTab: Hashable, CaseIterable {
     case map
     case collection
