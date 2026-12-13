@@ -37,3 +37,17 @@ struct CatalogPlace: Identifiable, Codable, Hashable {
         name.localizedStandardContains(query) || address.localizedStandardContains(query)
     }
 }
+
+extension Place {
+    /// A place of the catalog, ready to be shown on the map.
+    init(_ catalogPlace: CatalogPlace) {
+        self.init(
+            name: catalogPlace.name,
+            address: catalogPlace.address,
+            category: catalogPlace.category,
+            latitude: catalogPlace.latitude,
+            longitude: catalogPlace.longitude,
+            catalogPlace: catalogPlace
+        )
+    }
+}

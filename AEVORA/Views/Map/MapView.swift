@@ -17,7 +17,13 @@ struct MapView: View {
         // markers, so they are buttons that open the card themselves.
         Map(position: $viewModel.cameraPosition, selection: $viewModel.selectedFeature) {
             Annotation("Plaza de España", coordinate: MapViewModel.startCoordinate) {
-                markerButton(for: MapViewModel.startPlace, kind: .start)
+                markerButton(for: viewModel.startPlace, kind: .start)
+            }
+
+            ForEach(viewModel.featuredPlaces) { place in
+                Annotation(place.name, coordinate: place.coordinate) {
+                    markerButton(for: place, kind: .featured)
+                }
             }
 
             ForEach(viewModel.places) { place in
@@ -26,6 +32,7 @@ struct MapView: View {
                 }
             }
         }
+        .task { viewModel.loadCatalog() }
         .mapControls {
             MapCompass()
             MapScaleView()
@@ -56,7 +63,11 @@ struct MapView: View {
         Button {
             viewModel.select(place)
         } label: {
-            PlaceMarker(kind: kind)
+            if kind == .featured, let category = place.category {
+                PlaceMarker(kind: kind, systemImage: category.systemImage)
+            } else {
+                PlaceMarker(kind: kind)
+            }
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(verbatim: place.name))
