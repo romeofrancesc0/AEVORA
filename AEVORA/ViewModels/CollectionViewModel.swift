@@ -56,16 +56,18 @@ final class CollectionViewModel {
 
     private let store: CollectionStoring
     private let coverStore: CoverImageStoring
+    /// The places of the catalog, the same ones the map shows. They can be added to a collection.
     private let catalog: [SavedPlace]
 
     init(
         store: CollectionStoring = FileCollectionStore(),
         coverStore: CoverImageStoring = FileCoverImageStore(),
-        catalog: [SavedPlace] = SamplePlaces.all
+        catalog: PlaceCataloging = BundledPlaceCatalog()
     ) {
         self.store = store
         self.coverStore = coverStore
-        self.catalog = catalog
+        // Without the catalog the collections still work: there is just nothing to add from it.
+        self.catalog = (try? catalog.allPlaces())?.map(SavedPlace.init) ?? []
         do {
             collections = try store.load()
         } catch {

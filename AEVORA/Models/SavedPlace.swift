@@ -35,3 +35,17 @@ struct SavedPlace: Identifiable, Codable, Hashable {
         name.localizedStandardContains(query) || address.localizedStandardContains(query)
     }
 }
+
+extension SavedPlace {
+    /// A place of the catalog, ready to be saved in a collection. It keeps the catalog id.
+    init(_ catalogPlace: CatalogPlace) {
+        self.init(
+            id: catalogPlace.id,
+            name: catalogPlace.name,
+            category: catalogPlace.category,
+            address: catalogPlace.address,
+            latitude: catalogPlace.latitude,
+            longitude: catalogPlace.longitude
+        )
+    }
+}
