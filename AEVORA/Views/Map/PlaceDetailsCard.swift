@@ -84,7 +84,8 @@ struct PlaceDetailsCard: View {
         longitude: -15.4364,
         address: "Paseo de Las Canteras",
         featured: true,
-        summary: ["en": "The city beach, about three kilometres of golden sand protected by a natural reef."]
+        summary: ["en": "The city beach, about three kilometres of golden sand protected by a natural reef."],
+        details: ["en": "La Barra, a natural rock reef, keeps the water calm in the middle of the beach, which makes it good for swimming and snorkelling at low tide. The southern end is popular with surfers."]
     )
     VStack {
         Spacer()

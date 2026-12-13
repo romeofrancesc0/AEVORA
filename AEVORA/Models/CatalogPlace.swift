@@ -12,6 +12,8 @@ import Foundation
 /// - `address`: a short address or the neighbourhood.
 /// - `featured`: `true` for the few places shown on the map before the user searches or filters.
 /// - `summary`: one or two sentences in every app language (`en`, `it`, `fr`, `hr`, `de`, `es`).
+/// - `details`: a longer description of three or four sentences, in every app language. It is shown
+///   when the user opens the place card on the map and on the place page inside a collection.
 struct CatalogPlace: Identifiable, Codable, Hashable {
     let id: String
     let name: String
@@ -22,6 +24,8 @@ struct CatalogPlace: Identifiable, Codable, Hashable {
     let featured: Bool
     /// Short description by language code. Use `summary(in:)` to read it.
     let summary: [String: String]
+    /// Longer description by language code. Use `details(in:)` to read it.
+    let details: [String: String]
 
     var coordinate: CLLocationCoordinate2D {
         CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
@@ -29,7 +33,16 @@ struct CatalogPlace: Identifiable, Codable, Hashable {
 
     /// The description in `language`. If it is missing, the English one.
     func summary(in language: AppLanguage) -> String {
-        summary[language.rawValue] ?? summary[AppLanguage.english.rawValue] ?? ""
+        Self.text(summary, in: language)
+    }
+
+    /// The longer description in `language`. If it is missing, the English one.
+    func details(in language: AppLanguage) -> String {
+        Self.text(details, in: language)
+    }
+
+    private static func text(_ texts: [String: String], in language: AppLanguage) -> String {
+        texts[language.rawValue] ?? texts[AppLanguage.english.rawValue] ?? ""
     }
 
     /// True when `query` appears in the name or in the address (ignoring case and accents).
