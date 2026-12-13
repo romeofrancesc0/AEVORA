@@ -1,0 +1,41 @@
+% AEVORA - technical report for the exam.
+% Build from this folder with: latexmk
+% (settings in .latexmkrc; output goes to build/main.pdf)
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\title{AEVORA: un'app turistica per iOS\\[0.3em]
+  \large Relazione tecnica}
+\author{Francesco Romeo \and Marko % TODO: surname
+}
+\date{% TODO: course name and exam session
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  \input{sections/abstract}
+\end{abstract}
+
+\input{sections/01-introduction}
+\input{sections/02-features}
+\input{sections/03-technologies}
+\input{sections/04-architecture}
+\input{sections/05-code-organization}
+\input{sections/06-localization}
+\input{sections/07-assistant}
+\input{sections/08-versioning}
+\input{sections/09-conclusions}
+
+\end{document}
