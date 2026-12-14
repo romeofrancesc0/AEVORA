@@ -3577,36 +3577,36 @@
         }
       }
     },
-    "The assistant is not connected yet. It answers with a sample reply, so your questions do not leave the phone. Conversations are kept only while the app is open." : {
+    "The assistant runs on a computer of the AEVORA team, reached through a private, encrypted connection. To get an answer, your questions and the earlier messages of the conversation are sent there. They are not saved on that computer and are not used for anything else. On the phone, conversations are kept only while the app is open." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Assistent ist noch nicht verbunden. Er antwortet mit einer Beispielnachricht, daher verlassen deine Fragen das Telefon nicht. Unterhaltungen bleiben nur erhalten, solange die App geöffnet ist."
+            "value" : "Der Assistent läuft auf einem Computer des AEVORA-Teams, der über eine private, verschlüsselte Verbindung erreicht wird. Um eine Antwort zu erhalten, werden deine Fragen und die vorherigen Nachrichten der Unterhaltung dorthin gesendet. Sie werden auf diesem Computer nicht gespeichert und für nichts anderes verwendet. Auf dem Telefon bleiben Unterhaltungen nur erhalten, solange die App geöffnet ist."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El asistente todavía no está conectado. Responde con un mensaje de ejemplo, así que tus preguntas no salen del teléfono. Las conversaciones se guardan solo mientras la app está abierta."
+            "value" : "El asistente funciona en un ordenador del equipo de AEVORA, al que se llega mediante una conexión privada y cifrada. Para obtener una respuesta, tus preguntas y los mensajes anteriores de la conversación se envían allí. No se guardan en ese ordenador ni se usan para nada más. En el teléfono, las conversaciones se guardan solo mientras la app está abierta."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L'assistant n'est pas encore connecté. Il répond avec un message d'exemple, donc vos questions ne quittent pas le téléphone. Les conversations sont gardées seulement tant que l'app est ouverte."
+            "value" : "L'assistant fonctionne sur un ordinateur de l'équipe AEVORA, joint par une connexion privée et chiffrée. Pour obtenir une réponse, vos questions et les messages précédents de la conversation y sont envoyés. Ils ne sont pas enregistrés sur cet ordinateur et ne servent à rien d'autre. Sur le téléphone, les conversations sont gardées seulement tant que l'app est ouverte."
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Asistent još nije povezan. Odgovara probnom porukom, pa tvoja pitanja ne izlaze s telefona. Razgovori se čuvaju samo dok je aplikacija otvorena."
+            "value" : "Asistent radi na računalu tima AEVORA, do kojeg se dolazi privatnom, šifriranom vezom. Da bi se dobio odgovor, tvoja pitanja i prethodne poruke razgovora šalju se onamo. Na tom računalu se ne spremaju i ne koriste se ni za što drugo. Na telefonu se razgovori čuvaju samo dok je aplikacija otvorena."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L'assistente non è ancora collegato. Risponde con un messaggio di prova, quindi le tue domande non lasciano il telefono. Le conversazioni restano solo finché l'app è aperta."
+            "value" : "L'assistente funziona su un computer del team di AEVORA, raggiunto tramite una connessione privata e cifrata. Per ottenere una risposta, le tue domande e i messaggi precedenti della conversazione vengono inviati lì. Non vengono salvati su quel computer né usati per altro. Sul telefono le conversazioni restano solo finché l'app è aperta."
           }
         }
       }
