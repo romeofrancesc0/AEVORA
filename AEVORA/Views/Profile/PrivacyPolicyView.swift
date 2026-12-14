@@ -26,7 +26,7 @@ struct PrivacyPolicyView: View {
             }
 
             Section("Assistant") {
-                Text("The assistant is not connected yet. It answers with a sample reply, so your questions do not leave the phone. Conversations are kept only while the app is open.")
+                Text("The assistant runs on a computer of the AEVORA team, reached through a private, encrypted connection. To get an answer, your questions and the earlier messages of the conversation are sent there. They are not saved on that computer and are not used for anything else. On the phone, conversations are kept only while the app is open.")
                 Text("Dictation asks for access to the microphone and to speech recognition the first time you use it. Apple turns your voice into text and may receive the recording to do so. The app does not keep it.")
             }
 
