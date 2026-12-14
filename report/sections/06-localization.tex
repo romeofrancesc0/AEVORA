@@ -2,4 +2,30 @@
 \section{Localizzazione}
 \label{sec:localization}
 
-% TODO
+L'app è in inglese e si può usare in altre cinque lingue: italiano, francese,
+croato, tedesco e spagnolo. La lingua si sceglie dal Profilo, indipendentemente
+da quella del telefono; finché l'utente non ne sceglie una, l'app segue la lingua
+del dispositivo. Nell'elenco ogni lingua è scritta nella lingua stessa
+(``Hrvatski'', ``Deutsch''), così ognuno trova subito la propria.
+
+\paragraph{String Catalog.} Nessun testo visibile all'utente è scritto
+direttamente nel codice: tutti i testi sono chiavi di un \emph{String Catalog}
+(\texttt{Localizable.xcstrings}), il formato di Xcode che raccoglie in un unico
+file ogni testo con le sue traduzioni. Oggi contiene 126 testi, tradotti in tutte
+e cinque le lingue. Un secondo catalogo (\texttt{InfoPlist.xcstrings}) traduce i
+messaggi con cui iOS chiede i permessi, per esempio quello per la posizione.
+
+\paragraph{Cambio di lingua dentro l'app.} La lingua scelta viene salvata nelle
+impostazioni. La radice dell'app la legge e la passa a tutte le View
+attraverso l'\emph{environment} di SwiftUI (\texttt{locale}); per questo il
+cambio di lingua è immediato e non richiede di riavviare l'app.
+
+\paragraph{Contenuti e interfaccia.} Le descrizioni dei luoghi non sono nel
+String Catalog ma nel file del catalogo, con un campo per ogni lingua: sono
+contenuti, non testi dell'interfaccia, e così restano vicine al luogo a cui si
+riferiscono.
+
+\paragraph{Regola di completezza.} Una funzionalità è considerata finita solo
+quando ogni nuovo testo è tradotto in tutte e cinque le lingue. Il controllo
+delle traduzioni fa parte della revisione: in più di un caso la revisione ha
+corretto errori nei testi in croato prima dell'unione.

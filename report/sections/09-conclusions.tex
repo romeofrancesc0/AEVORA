@@ -2,4 +2,25 @@
 \section{Conclusioni e sviluppi futuri}
 \label{sec:conclusions}
 
-% TODO
+AEVORA riunisce in un'unica app le funzioni principali per visitare Las Palmas
+de Gran Canaria: una mappa con luoghi selezionati e ricerca, liste personali,
+un assistente e le impostazioni in sei lingue. Dal punto di vista tecnico le
+scelte che hanno contato di più sono l'architettura MVVM con i servizi dietro
+protocolli, che ha reso il codice ordinato e verificabile con test automatici,
+e un processo di sviluppo con regole scritte, rami brevi e revisione reciproca.
+
+\paragraph{Limiti attuali.}
+\begin{itemize}
+  \item L'assistente funziona solo quando il PC è acceso, e solo da dispositivi
+    aggiunti alla nostra rete privata: per ora non è adatto a utenti esterni.
+  \item Il modello non sa ancora cercare informazioni online, quindi non conosce
+    eventi o orari aggiornati.
+  \item La risposta dell'assistente arriva tutta insieme, al termine della
+    generazione, e le conversazioni non vengono salvate alla chiusura dell'app.
+  \item Le collezioni restano su un solo dispositivo.
+\end{itemize}
+
+\paragraph{Sviluppi futuri.} Tra i passi successivi: dare al modello la
+ricerca online, mostrare la risposta mentre viene scritta, salvare le
+conversazioni, ampliare il catalogo dei luoghi e sincronizzare le collezioni tra
+più dispositivi.

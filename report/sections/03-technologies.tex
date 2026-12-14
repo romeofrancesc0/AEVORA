@@ -2,4 +2,49 @@
 \section{Scelte tecnologiche e vincoli}
 \label{sec:technologies}
 
-% TODO
+Prima di scrivere codice abbiamo fissato alcuni vincoli, raccolti in un file di
+regole condiviso nel repository (Sezione~\ref{sec:versioning}):
+
+\begin{itemize}
+  \item \textbf{Solo Swift e SwiftUI.} L'interfaccia è interamente dichiarativa,
+    in SwiftUI; non ci sono altri linguaggi nell'app.
+  \item \textbf{iOS 17 come versione minima, solo iPhone.} iOS 17 introduce la
+    macro \texttt{@Observable}, che semplifica molto il collegamento tra
+    interfaccia e stato (Sezione~\ref{sec:architecture}).
+  \item \textbf{Nessuna libreria di terze parti.} Usiamo solo i framework di
+    Apple. Così il progetto si compila subito, senza configurazioni, e non
+    dipende da codice esterno da aggiornare.
+\end{itemize}
+
+La Tabella~\ref{tab:frameworks} riassume i framework usati.
+
+\begin{table}[h]
+  \centering
+  \begin{tabularx}{\linewidth}{@{}l X@{}}
+    \toprule
+    \textbf{Framework} & \textbf{Uso nell'app} \\
+    \midrule
+    SwiftUI          & Tutta l'interfaccia \\
+    Observation      & Stato osservabile dei ViewModel (\texttt{@Observable}) \\
+    MapKit           & Mappa, segnaposti e ricerca dei luoghi \\
+    CoreLocation     & Posizione dell'utente \\
+    Speech, AVFoundation & Dettatura vocale nella chat \\
+    PhotosUI, ImageIO & Scelta e ridimensionamento delle foto di copertina \\
+    Foundation       & Rete (\texttt{URLSession}), lettura e scrittura JSON \\
+    Swift Testing    & Test automatici \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Framework Apple usati nel progetto.}
+  \label{tab:frameworks}
+\end{table}
+
+\paragraph{Dove vengono salvati i dati.} L'app non ha account né un server
+proprio per i dati. Le impostazioni sono salvate con \texttt{UserDefaults}; le
+collezioni in un file JSON nella cartella dell'app; le foto di copertina come
+file JPEG ridimensionati; le conversazioni con l'assistente restano solo in
+memoria. Il catalogo dei luoghi è un file JSON incluso nell'app, quindi la mappa
+mostra i nostri luoghi anche senza connessione.
+
+L'unica eccezione al ``solo Swift'' riguarda il modello linguistico
+dell'assistente, che gira fuori dall'app, su un PC: la descriviamo nella
+Sezione~\ref{sec:assistant}.

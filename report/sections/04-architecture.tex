@@ -2,4 +2,129 @@
 \section{Architettura}
 \label{sec:architecture}
 
-% TODO
+\subsection{Il pattern MVVM}
+
+L'app segue il pattern \emph{Model--View--ViewModel} (MVVM), che divide il codice
+in livelli con compiti separati (Figura~\ref{fig:mvvm}):
+
+\begin{itemize}
+  \item \textbf{Model}: i dati, come semplici \texttt{struct} Swift (un luogo, una
+    collezione, un messaggio della chat).
+  \item \textbf{View}: l'interfaccia in SwiftUI. Mostra lo stato e inoltra le
+    azioni dell'utente, ma non contiene logica né accessi alla rete.
+  \item \textbf{ViewModel}: una classe per ogni schermata principale. Contiene lo
+    stato della schermata e la logica: cosa succede quando l'utente cerca un
+    luogo, invia un messaggio o crea una collezione.
+  \item \textbf{Service}: tutto ciò che parla con l'esterno (ricerca su Apple
+    Maps, posizione, salvataggio su file, assistente). Ogni servizio è descritto
+    da un \emph{protocollo} Swift.
+\end{itemize}
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[node distance=1.2cm and 1.6cm]
+    \node[box] (view) {\textbf{View}\\ \small SwiftUI};
+    \node[box, right=of view] (vm) {\textbf{ViewModel}\\ \small stato e logica};
+    \node[box, right=of vm] (proto) {\textbf{Service}\\ \small protocollo};
+    \node[box, below=of vm] (model) {\textbf{Model}\\ \small \texttt{struct}};
+    \node[box, below=1.2cm of proto, xshift=-1.8cm, text width=7.5em] (real)
+      {\small implementazione reale};
+    \node[box, below=1.2cm of proto, xshift=1.8cm, text width=7.5em] (fake)
+      {\small implementazione finta\\ (test, anteprime)};
+
+    \draw[arrow] (view) -- node[above, font=\small] {azioni} (vm);
+    \draw[arrow, dashed] (vm.north west) to[bend right=40]
+      node[above, font=\small] {stato osservato} (view.north east);
+    \draw[arrow] (vm) -- node[above, font=\small] {usa} (proto);
+    \draw[arrow] (vm) -- (model);
+    \draw[arrow, dashed] (real) -- (proto);
+    \draw[arrow, dashed] (fake) -- (proto);
+  \end{tikzpicture}
+  \caption{I livelli dell'architettura MVVM in AEVORA. Le frecce tratteggiate
+  in basso indicano che un'implementazione rispetta il protocollo.}
+  \label{fig:mvvm}
+\end{figure}
+
+La regola principale è che una View non chiama mai direttamente un servizio:
+passa sempre dal suo ViewModel. Così la logica si trova in un solo posto e si può
+verificare senza interfaccia grafica.
+
+\subsection{Collegamento tra View e ViewModel}
+
+I ViewModel sono classi annotate con \texttt{@MainActor} e \texttt{@Observable}.
+La macro \texttt{@Observable} (iOS 17) fa sì che SwiftUI ridisegni una View
+quando cambia una proprietà del ViewModel che quella View legge, senza codice di
+collegamento scritto a mano. \texttt{@MainActor} garantisce che lo stato venga
+modificato sul thread principale, lo stesso su cui lavora l'interfaccia. La
+schermata principale di ogni sezione crea il proprio ViewModel e lo conserva con
+\texttt{@State}; le schermate secondarie ricevono lo stesso ViewModel.
+
+\subsection{Servizi dietro protocolli}
+
+Ogni ViewModel riceve i servizi nel suo inizializzatore, come protocolli e non
+come classi concrete (\emph{dependency injection}). Il Listato~\ref{lst:service}
+mostra il caso dell'assistente: il ViewModel conosce solo il protocollo
+\texttt{AssistantService} e non sa dove né come gira il modello.
+
+\begin{lstlisting}[caption={Il protocollo dell'assistente e l'inizializzatore
+del suo ViewModel (semplificato).}, label={lst:service}]
+protocol AssistantService: Sendable {
+    func reply(to prompt: String,
+               history: [ChatMessage]) async throws -> String
+}
+
+final class AssistantViewModel {
+    private let service: AssistantService
+
+    init(service: AssistantService? = nil, ...) {
+        // Without a value, the real service is used.
+        self.service = service ?? Self.makeDefaultService()
+    }
+}
+\end{lstlisting}
+
+Nell'app ogni protocollo ha un'implementazione reale; nei test e nelle anteprime
+di Xcode la sostituiamo con una finta, che risponde con dati fissi
+(Tabella~\ref{tab:services}). Questo ci ha permesso di sviluppare e provare le
+schermate anche senza rete, senza permesso di posizione o con il PC
+dell'assistente spento.
+
+\begin{table}[h]
+  \centering
+  \small
+  \begin{tabularx}{\linewidth}{@{}l l X@{}}
+    \toprule
+    \textbf{Protocollo} & \textbf{Implementazione reale} & \textbf{Sostituto per test e anteprime} \\
+    \midrule
+    \texttt{PlaceSearching}    & \texttt{MapKitPlaceSearcher}       & \texttt{PreviewPlaceSearcher} \\
+    \texttt{PlaceCataloging}   & \texttt{BundledPlaceCatalog}       & \texttt{StubCatalog} \\
+    \texttt{LocationProviding} & \texttt{CoreLocationProvider}      & \texttt{FakeLocationProvider} \\
+    \texttt{CollectionStoring} & \texttt{FileCollectionStore}       & \texttt{InMemoryCollectionStore} \\
+    \texttt{CoverImageStoring} & \texttt{FileCoverImageStore}       & \texttt{InMemoryCoverImageStore} \\
+    \texttt{SettingsStoring}   & \texttt{UserDefaultsSettingsStore} & \texttt{PreviewSettingsStore} \\
+    \texttt{AssistantService}  & \texttt{OllamaAssistantService}    & \texttt{MockAssistantService} \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Servizi dell'app e loro sostituti.}
+  \label{tab:services}
+\end{table}
+
+\subsection{Test automatici}
+
+I test usano Swift Testing, il framework di test di Apple, e si trovano nel
+target \texttt{AEVORATests}. Sono 81 test, concentrati sulla logica: i
+ViewModel della mappa e delle collezioni, la lettura del catalogo, la
+costruzione delle richieste all'assistente e la lettura delle sue risposte. Grazie
+ai protocolli, i test usano servizi finti: per esempio un archivio che si può
+far fallire apposta, per verificare che l'app reagisca senza perdere dati. Una
+regola del gruppo dice che ogni nuova logica in un ViewModel o in un Model arriva
+insieme al suo test.
+
+\subsection{Design system condiviso}
+
+Per dare a tutte le schermate lo stesso aspetto abbiamo creato un piccolo
+\emph{design system} nella cartella \texttt{Theme}: colori, sfondi, stili dei
+pulsanti e delle schede. I colori del tema scelto sono raccolti in una
+\texttt{ThemePalette}, che la radice dell'app passa a tutte le View attraverso
+l'\emph{environment} di SwiftUI. Quando l'utente cambia tema, modalità o lingua
+nel Profilo, la scelta viene salvata e tutta l'app si aggiorna subito.
