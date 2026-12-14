@@ -4,8 +4,8 @@ AEVORA is an iPhone app for tourists in Las Palmas de Gran Canaria. It is a univ
 
 | Tab | What it does |
 |---|---|
-| Map | Apple Maps view that opens on Plaza de España, with a few places picked by us. The search bar looks for places in the part of the map you are looking at. Tapping a place opens a card with its category, its address and, for our places, a short description. |
-| Collection | Your own lists of places, each with a name, an icon and an optional cover photo, saved on the device. |
+| Map | Apple Maps view that opens on your position (on Plaza de España if the position is not available), with a few places picked by us. The search bar looks for places in the part of the map you are looking at. Tapping a place opens a card with its category and address. For our places the card has a short description and can be pulled up for a longer one. A place can be saved to one of your collections from the card. |
+| Collection | Your own lists of places, each with a name, an icon and an optional cover photo, saved on the device. The place page shows the description of our places. |
 | Assistant | Chat with an AI assistant for tourists, with ready-made questions and a history of conversations. |
 | Profile | App language, appearance (light or dark mode and three color themes), About and the privacy policy. |
 
@@ -21,9 +21,17 @@ xcodebuild -project AEVORA.xcodeproj -scheme AEVORA -destination 'generic/platfo
 
 No setup or keys are needed.
 
+To run the automatic tests, press Product > Test in Xcode, or:
+
+```bash
+xcodebuild -project AEVORA.xcodeproj -scheme AEVORA -destination 'platform=iOS Simulator,name=iPhone 17' test
+```
+
 ## Notes
 
 - The code follows MVVM: views in `Views/`, one view model per screen in `ViewModels/`, and services behind protocols in `Services/`.
 - The real assistant will run on Francesco's own PC. Until it is connected, the app answers with a fixed sample reply.
+- The map asks for your position only while the app is in use.
+- Tests are in `AEVORATests/` and use fakes instead of the real storage, location and search.
 - Our places and their descriptions are in `Resources/CatalogPlaces.json`.
 - The team rules (branches, commits, reviews, translations) are in [CLAUDE.md](CLAUDE.md).

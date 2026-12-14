@@ -18,7 +18,7 @@ A tourist app with a bottom tab bar. Each tab has one specific function:
 
 Tab order in the bar: Map, Collection, Assistant, Profile. There is no separate Search tab: searching happens through the search bar on the Map tab.
 
-Current state: all four tabs work. Map searches places with Apple Maps, shows the featured places of our own catalog (`Resources/CatalogPlaces.json`) and opens a card with the category, the address and, for catalog places, a short description in the app language. Collection saves the user's lists of places and cover photos on the device; places are picked from a fixed sample list, not from the map yet. Assistant has the full chat screen, but answers with a sample reply (`MockAssistantService`) until the PC is connected. Profile has language, appearance (mode and theme), About and the privacy policy. The shared design system is in `AEVORA/Theme`.
+Current state: all four tabs work. Map opens on the user's position (Plaza de España if the position is not available), searches places with Apple Maps, shows the featured places of our own catalog (`Resources/CatalogPlaces.json`) and opens a card with the category and the address. For catalog places the card has a short description and can be pulled up for a longer one, both in the app language. From the card a place can be saved to a collection. Collection saves the user's lists of places and cover photos on the device and shows the same descriptions on the place page. Assistant has the full chat screen, but answers with a sample reply (`MockAssistantService`) until the PC is connected. Profile has language, appearance (mode and theme), About and the privacy policy. The shared design system is in `AEVORA/Theme`. Automatic tests (Swift Testing) are in `AEVORATests`.
 
 ## 2. Technology
 
@@ -142,8 +142,15 @@ xcodebuild -project AEVORA.xcodeproj -scheme AEVORA -destination 'generic/platfo
 
 Or press Run in Xcode on any iPhone simulator.
 
+Run the automatic tests from Xcode (Product > Test) or from the command line:
+
+```bash
+xcodebuild -project AEVORA.xcodeproj -scheme AEVORA -destination 'platform=iOS Simulator,name=iPhone 17' test
+```
+
 A change is **done** only when:
 - it builds with no new warnings,
+- the automatic tests pass, and new logic in a ViewModel or Model comes with a test,
 - it has been run in the simulator and checked by eye,
 - all new user-visible strings are localized in the five languages,
 - it contains no secrets and no unrelated changes.
