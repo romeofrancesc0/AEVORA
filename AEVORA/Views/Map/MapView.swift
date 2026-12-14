@@ -56,7 +56,9 @@ struct MapView: View {
             }
         }
         // A card instead of a sheet: a sheet would cover the tab bar.
-        .safeAreaInset(edge: .bottom) {
+        // An overlay, not a safe area inset: when the card grows, shrinks or closes,
+        // an inset would make the map lay itself out again on every frame and stutter.
+        .overlay(alignment: .bottom) {
             if let place = viewModel.selectedPlace {
                 PlaceDetailsCard(place: place) {
                     placeToSave = place
