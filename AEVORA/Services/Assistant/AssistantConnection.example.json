@@ -1,0 +1,4 @@
+{
+  "baseURL": "https://your-pc.your-tailnet.ts.net",
+  "model": "qwen3:8b"
+}

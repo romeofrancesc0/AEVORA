@@ -33,8 +33,15 @@ final class AssistantViewModel {
         let first = ChatSession()
         self.sessions = [first]
         self.currentSessionID = first.id
-        self.service = service ?? MockAssistantService()
+        self.service = service ?? Self.makeDefaultService()
         self.dictation = dictation ?? SpeechDictationService()
+    }
+
+    /// The assistant on the PC when its connection file is present,
+    /// the sample reply otherwise.
+    private static func makeDefaultService() -> AssistantService {
+        guard let connection = AssistantConnection.load() else { return MockAssistantService() }
+        return OllamaAssistantService(connection: connection)
     }
 
     // MARK: - Reading state
