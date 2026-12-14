@@ -9,7 +9,7 @@ struct UserDefaultsSettingsStore: SettingsStoring {
     static let languageKey = "language"
 
     /// Theme used until the user picks one.
-    static let defaultTheme = AppTheme.ocean
+    static let defaultTheme = AppTheme.volcano
 
     var defaults: UserDefaults = .standard
 
