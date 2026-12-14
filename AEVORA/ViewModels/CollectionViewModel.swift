@@ -57,7 +57,7 @@ final class CollectionViewModel {
     private let store: CollectionStoring
     private let coverStore: CoverImageStoring
     /// The places of the catalog, the same ones the map shows. They can be added to a collection.
-    private let catalog: [SavedPlace]
+    private let catalog: [CatalogPlace]
 
     init(
         store: CollectionStoring = FileCollectionStore(),
@@ -67,7 +67,7 @@ final class CollectionViewModel {
         self.store = store
         self.coverStore = coverStore
         // Without the catalog the collections still work: there is just nothing to add from it.
-        self.catalog = (try? catalog.allPlaces())?.map(SavedPlace.init) ?? []
+        self.catalog = (try? catalog.allPlaces()) ?? []
         reload()
     }
 
@@ -130,12 +130,19 @@ final class CollectionViewModel {
             .sorted { $0.addedAt > $1.addedAt }
     }
 
+    /// The catalog entry of a saved place, with its descriptions. Nil for places found on the map.
+    func catalogPlace(id placeID: String) -> CatalogPlace? {
+        catalog.first { $0.id == placeID }
+    }
+
     /// Places that can still be added to a collection.
     func addablePlaces(for collectionID: UUID, matching query: String) -> [SavedPlace] {
         guard let collection = collection(id: collectionID) else { return [] }
         let saved = Set(collection.places.map(\.id))
         let query = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        return catalog.filter { !saved.contains($0.id) && (query.isEmpty || $0.matches(query)) }
+        return catalog
+            .filter { !saved.contains($0.id) && (query.isEmpty || $0.matches(query)) }
+            .map(SavedPlace.init)
     }
 
     static func isValid(name: String) -> Bool {
