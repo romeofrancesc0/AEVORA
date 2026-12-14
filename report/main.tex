@@ -1,0 +1,75 @@
+% AEVORA - technical report for the exam.
+% Build from this folder with: latexmk
+% (settings in .latexmkrc; output goes to build/main.pdf)
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage[hidelinks]{hyperref}
+
+% Swift code listings
+\lstdefinelanguage{Swift}{
+  morekeywords={protocol,func,async,throws,try,await,let,var,init,struct,
+    class,final,private,return,guard,else,static,self,import,nil,some},
+  morecomment=[l]{//},
+  morestring=[b]",
+  sensitive=true
+}
+\lstset{
+  language=Swift,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue!60!black}\bfseries,
+  commentstyle=\color{gray}\itshape,
+  stringstyle=\color{red!50!black},
+  frame=single,
+  rulecolor=\color{gray!40},
+  xleftmargin=1em,
+  framexleftmargin=0.5em,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false
+}
+
+% Diagram styles
+\tikzset{
+  box/.style={draw, rounded corners, align=center, minimum height=2.6em,
+    text width=#1, fill=gray!8},
+  box/.default=9em,
+  arrow/.style={-{Stealth[length=2mm]}, thick}
+}
+
+\title{AEVORA: un'app turistica per iOS\\[0.3em]
+  \large Relazione tecnica}
+\author{AEVORA'S TEAM}
+\date{Dicembre 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  \input{sections/abstract}
+\end{abstract}
+
+\input{sections/01-introduction}
+\input{sections/02-features}
+\input{sections/03-technologies}
+\input{sections/04-architecture}
+\input{sections/05-code-organization}
+\input{sections/06-localization}
+\input{sections/07-assistant}
+\input{sections/08-versioning}
+\input{sections/09-conclusions}
+
+\end{document}

@@ -1,0 +1,52 @@
+% What the app does: the four tabs (Map, Collection, Assistant, Profile).
+\section{Funzionalità}
+\label{sec:features}
+
+L'app è organizzata in quattro sezioni, raggiungibili da una barra in basso
+(\emph{tab bar}). Ogni sezione ha un compito preciso
+(Tabella~\ref{tab:tabs}).
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabularx}{\linewidth}{@{}l X@{}}
+    \toprule
+    \textbf{Sezione} & \textbf{Funzione} \\
+    \midrule
+    Map        & Mappa della città, luoghi selezionati e ricerca \\
+    Collection & Liste personali di luoghi salvate sul telefono \\
+    Assistant  & Chat con un assistente per turisti \\
+    Profile    & Lingua, aspetto, informazioni e privacy \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Le quattro sezioni dell'app.}
+  \label{tab:tabs}
+\end{table}
+
+\paragraph{Intro.} All'apertura dell'app una breve animazione costruisce
+l'icona: la colonna si ricompone pezzo per pezzo e l'aereo entra in volo, poi
+l'app mostra la mappa.
+
+\paragraph{Map.} La mappa si apre sulla posizione dell'utente; se l'utente non
+concede il permesso, si apre su Plaza de España. Mostra i luoghi principali del
+nostro catalogo, una selezione di 18 luoghi della città con descrizioni scritte da
+noi. Una barra di ricerca in alto cerca luoghi con Apple Maps nella zona
+visibile. Toccando un luogo si apre una scheda con categoria e indirizzo; per i
+luoghi del catalogo la scheda contiene anche una breve descrizione, che si
+allarga trascinandola verso l'alto. Dalla scheda il luogo si può salvare in una
+collezione.
+
+\paragraph{Collection.} L'utente crea liste di luoghi (per esempio ``Spiagge'' o
+``Da vedere sabato''), ognuna con un nome, un'icona e una foto di copertina
+facoltativa. I luoghi arrivano dalla mappa o dal catalogo e si possono filtrare
+per categoria. Tutto resta salvato sul telefono.
+
+\paragraph{Assistant.} Una chat con un assistente che risponde a domande su luoghi,
+cibo, spiagge e trasporti. Lo schermo iniziale propone alcune domande pronte; le
+domande si possono anche dettare a voce. Le conversazioni precedenti restano
+consultabili finché l'app è aperta. Le risposte mostrano testo in grassetto ed
+elenchi puntati.
+
+\paragraph{Profile.} Raccoglie le impostazioni: la lingua dell'app, l'aspetto
+(modalità chiara, scura o di sistema, e tre temi di colore ispirati all'isola:
+\emph{Ocean}, \emph{Volcano} e \emph{Laurel Forest}), una pagina di informazioni
+sull'app e l'informativa sulla privacy.
