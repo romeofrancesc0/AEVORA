@@ -24,13 +24,34 @@ struct AEVORAApp: App {
         languageCode.map(Locale.init(identifier:)) ?? .autoupdatingCurrent
     }
 
+    /// The intro plays first; the app appears behind it while it zooms into the column.
+    private enum LaunchStage {
+        case intro, revealing, app
+    }
+
+    @State private var launchStage = LaunchStage.intro
+
     var body: some Scene {
         WindowGroup {
-            RootTabView()
-                .environment(\.themePalette, palette)
-                .tint(palette.brand)
-                .preferredColorScheme(appearanceMode.colorScheme)
-                .environment(\.locale, locale)
+            ZStack {
+                // The tabs are created only when they start to appear, so the map does
+                // not ask for the user's position while the intro is still playing.
+                if launchStage != .intro {
+                    RootTabView()
+                }
+                if launchStage != .app {
+                    IntroView {
+                        if launchStage == .intro { launchStage = .revealing }
+                    } onFinish: {
+                        launchStage = .app
+                    }
+                    .zIndex(1)
+                }
+            }
+            .environment(\.themePalette, palette)
+            .tint(palette.brand)
+            .preferredColorScheme(appearanceMode.colorScheme)
+            .environment(\.locale, locale)
         }
     }
 }
