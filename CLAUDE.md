@@ -18,7 +18,7 @@ A tourist app with a bottom tab bar. Each tab has one specific function:
 
 Tab order in the bar: Map, Collection, Assistant, Profile. There is no separate Search tab: searching happens through the search bar on the Map tab.
 
-Current state: all four tabs work. Map searches places with Apple Maps, shows the featured places of our own catalog (`Resources/CatalogPlaces.json`) and opens a card with the category, the address and, for catalog places, a short description in the app language. Collection saves the user's lists of places and cover photos on the device; places are picked from a fixed sample list, not from the map yet. Assistant has the full chat screen, but answers with a sample reply (`MockAssistantService`) until the PC is connected. Profile has language, appearance (mode and theme), About and the privacy policy. The shared design system is in `AEVORA/Theme`.
+Current state: all four tabs work. Map opens on the user's position (Plaza de España if the position is not available), searches places with Apple Maps, shows the featured places of our own catalog (`Resources/CatalogPlaces.json`) and opens a card with the category and the address. For catalog places the card has a short description and can be pulled up for a longer one, both in the app language. From the card a place can be saved to a collection. Collection saves the user's lists of places and cover photos on the device and shows the same descriptions on the place page. Assistant answers with a language model served by Ollama on the PC (`OllamaAssistantService`) and shows bold text and bullet lists in the replies. Without the local connection file it answers with a sample reply (`MockAssistantService`). Profile has language, appearance (mode and theme), About and the privacy policy. The shared design system is in `AEVORA/Theme`. Automatic tests (Swift Testing) are in `AEVORATests`.
 
 ## 2. Technology
 
@@ -30,14 +30,14 @@ Current state: all four tabs work. Map searches places with Apple Maps, shows th
 
 ### The one exception: the AI assistant backend
 
-The assistant runs **locally on Francesco's desktop PC in Palermo (Italy)**: an NVIDIA RTX 5070 with 12 GB of VRAM. This avoids paying for a server. The model must be fast and good at online search; the exact model is not chosen yet. The iOS app talks to that PC over the network.
+The assistant runs **locally on Francesco's desktop PC in Palermo (Italy)**: an NVIDIA RTX 5070 with 12 GB of VRAM. This avoids paying for a server. The model must be fast and good at online search. It runs in **Ollama**; the current model is `qwen3.5:9b`, which has no online search yet. The iOS app talks to that PC over the network.
 
 Rules for this exception:
 - The **app side stays 100% Swift**. Only the model runtime on the PC may use other tools.
 - Everything that talks to the PC lives in **one place** in the app (`Services/Assistant`). The rest of the app must not know where or how the assistant runs.
 - The PC-side code is **not part of the app target** and is not added to this repository without a decision from both of us.
-- **No addresses, tokens, keys or passwords in the repository.** Connection settings live in a local file that git ignores, plus an example file without real values.
-- The PC is exposed to the internet, so every request must be authenticated. Never rely on the address being secret.
+- **No addresses, tokens, keys or passwords in the repository.** Connection settings live in a local file that git ignores (`AEVORA/Resources/SecretsAssistant.json`), plus an example file without real values (`AEVORA/Services/Assistant/AssistantConnection.example.json`).
+- The PC is **not exposed to the internet**. It is reached only through our Tailscale network, over HTTPS (`tailscale serve`, tailnet only), and Tailscale authenticates every device. The PC firewall blocks direct access to Ollama. Never rely on the address being secret, and never open it to the internet (for example with Tailscale Funnel) without adding authentication to every request.
 - The PC can be off or unreachable. The app must handle this with a clear message and must never freeze or crash.
 
 ## 3. Architecture: MVVM
@@ -142,8 +142,15 @@ xcodebuild -project AEVORA.xcodeproj -scheme AEVORA -destination 'generic/platfo
 
 Or press Run in Xcode on any iPhone simulator.
 
+Run the automatic tests from Xcode (Product > Test) or from the command line:
+
+```bash
+xcodebuild -project AEVORA.xcodeproj -scheme AEVORA -destination 'platform=iOS Simulator,name=iPhone 17' test
+```
+
 A change is **done** only when:
 - it builds with no new warnings,
+- the automatic tests pass, and new logic in a ViewModel or Model comes with a test,
 - it has been run in the simulator and checked by eye,
 - all new user-visible strings are localized in the five languages,
 - it contains no secrets and no unrelated changes.

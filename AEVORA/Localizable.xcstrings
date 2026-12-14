@@ -174,6 +174,40 @@
         }
       }
     },
+    "About this place" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über diesen Ort"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobre este lugar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À propos de ce lieu"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O ovom mjestu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Su questo luogo"
+          }
+        }
+      }
+    },
     "Account" : {
       "localizations" : {
         "de" : {
@@ -2659,6 +2693,40 @@
         }
       }
     },
+    "Read more" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehr lesen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leer más"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire la suite"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pročitaj više"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leggi di più"
+          }
+        }
+      }
+    },
     "Remove cover" : {
       "localizations" : {
         "de" : {
@@ -2757,6 +2825,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salva"
+          }
+        }
+      }
+    },
+    "Save to collection" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Sammlung speichern"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar en una colección"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer dans une collection"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spremi u kolekciju"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva in una collezione"
+          }
+        }
+      }
+    },
+    "Saves the place in one of your collections" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speichert den Ort in einer deiner Sammlungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda el lugar en una de tus colecciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistre le lieu dans une de vos collections"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprema mjesto u jednu od tvojih kolekcija"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva il luogo in una delle tue collezioni"
           }
         }
       }
@@ -3063,6 +3199,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Shopping"
+          }
+        }
+      }
+    },
+    "Show less" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weniger anzeigen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar menos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher moins"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prikaži manje"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra meno"
           }
         }
       }
@@ -3407,36 +3577,36 @@
         }
       }
     },
-    "The assistant is not connected yet. It answers with a sample reply, so your questions do not leave the phone. Conversations are kept only while the app is open." : {
+    "The assistant runs on a computer of the AEVORA team, reached through a private, encrypted connection. To get an answer, your questions and the earlier messages of the conversation are sent there. They are not saved on that computer and are not used for anything else. On the phone, conversations are kept only while the app is open." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Assistent ist noch nicht verbunden. Er antwortet mit einer Beispielnachricht, daher verlassen deine Fragen das Telefon nicht. Unterhaltungen bleiben nur erhalten, solange die App geöffnet ist."
+            "value" : "Der Assistent läuft auf einem Computer des AEVORA-Teams, der über eine private, verschlüsselte Verbindung erreicht wird. Um eine Antwort zu erhalten, werden deine Fragen und die vorherigen Nachrichten der Unterhaltung dorthin gesendet. Sie werden auf diesem Computer nicht gespeichert und für nichts anderes verwendet. Auf dem Telefon bleiben Unterhaltungen nur erhalten, solange die App geöffnet ist."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El asistente todavía no está conectado. Responde con un mensaje de ejemplo, así que tus preguntas no salen del teléfono. Las conversaciones se guardan solo mientras la app está abierta."
+            "value" : "El asistente funciona en un ordenador del equipo de AEVORA, al que se llega mediante una conexión privada y cifrada. Para obtener una respuesta, tus preguntas y los mensajes anteriores de la conversación se envían allí. No se guardan en ese ordenador ni se usan para nada más. En el teléfono, las conversaciones se guardan solo mientras la app está abierta."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L'assistant n'est pas encore connecté. Il répond avec un message d'exemple, donc vos questions ne quittent pas le téléphone. Les conversations sont gardées seulement tant que l'app est ouverte."
+            "value" : "L'assistant fonctionne sur un ordinateur de l'équipe AEVORA, joint par une connexion privée et chiffrée. Pour obtenir une réponse, vos questions et les messages précédents de la conversation y sont envoyés. Ils ne sont pas enregistrés sur cet ordinateur et ne servent à rien d'autre. Sur le téléphone, les conversations sont gardées seulement tant que l'app est ouverte."
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Asistent još nije povezan. Odgovara probnom porukom, pa tvoja pitanja ne izlaze s telefona. Razgovori se čuvaju samo dok je aplikacija otvorena."
+            "value" : "Asistent radi na računalu tima AEVORA, do kojeg se dolazi privatnom, šifriranom vezom. Da bi se dobio odgovor, tvoja pitanja i prethodne poruke razgovora šalju se onamo. Na tom računalu se ne spremaju i ne koriste se ni za što drugo. Na telefonu se razgovori čuvaju samo dok je aplikacija otvorena."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L'assistente non è ancora collegato. Risponde con un messaggio di prova, quindi le tue domande non lasciano il telefono. Le conversazioni restano solo finché l'app è aperta."
+            "value" : "L'assistente funziona su un computer del team di AEVORA, raggiunto tramite una connessione privata e cifrata. Per ottenere una risposta, le tue domande e i messaggi precedenti della conversazione vengono inviati lì. Non vengono salvati su quel computer né usati per altro. Sul telefono le conversazioni restano solo finché l'app è aperta."
           }
         }
       }
@@ -3505,6 +3675,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Non è stato possibile salvare la foto di copertina."
+          }
+        }
+      }
+    },
+    "The map asks for your position the first time you open it, to show where you are. It is used only while the app is open and the app does not save it. If you do not allow it, the map starts in Las Palmas de Gran Canaria." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Karte fragt beim ersten Öffnen nach deinem Standort, um dir zu zeigen, wo du bist. Er wird nur genutzt, solange die App geöffnet ist, und die App speichert ihn nicht. Wenn du es nicht erlaubst, startet die Karte in Las Palmas de Gran Canaria."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El mapa pide tu ubicación la primera vez que lo abres, para mostrarte dónde estás. Solo se usa mientras la app está abierta y la app no la guarda. Si no lo permites, el mapa empieza en Las Palmas de Gran Canaria."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La carte demande votre position la première fois que vous l'ouvrez, pour vous montrer où vous êtes. Elle n'est utilisée que lorsque l'app est ouverte et l'app ne l'enregistre pas. Si vous ne l'autorisez pas, la carte s'ouvre sur Las Palmas de Gran Canaria."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karta traži tvoju lokaciju kad je prvi put otvoriš, da ti pokaže gdje se nalaziš. Koristi se samo dok je aplikacija otvorena i aplikacija je ne sprema. Ako to ne dopustiš, karta se otvara u Las Palmas de Gran Canaria."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La mappa chiede la tua posizione la prima volta che la apri, per mostrarti dove ti trovi. Viene usata solo mentre l'app è aperta e l'app non la salva. Se non la consenti, la mappa parte da Las Palmas de Gran Canaria."
           }
         }
       }
@@ -3879,6 +4083,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le tue collezioni e le foto di copertina che scegli vengono salvate solo su questo iPhone. L'app vede solo le foto che scegli tu."
+          }
+        }
+      }
+    },
+    "Your position" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Standort"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu ubicación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre position"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tvoja lokacija"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tua posizione"
           }
         }
       }

@@ -35,3 +35,36 @@ struct SavedPlace: Identifiable, Codable, Hashable {
         name.localizedStandardContains(query) || address.localizedStandardContains(query)
     }
 }
+
+extension SavedPlace {
+    /// A place of the catalog, ready to be saved in a collection. It keeps the catalog id.
+    init(_ catalogPlace: CatalogPlace) {
+        self.init(
+            id: catalogPlace.id,
+            name: catalogPlace.name,
+            category: catalogPlace.category,
+            address: catalogPlace.address,
+            latitude: catalogPlace.latitude,
+            longitude: catalogPlace.longitude
+        )
+    }
+
+    /// A place of the map, ready to be saved in a collection.
+    ///
+    /// A catalog place keeps the catalog id. Any other place gets an id made from its name
+    /// and position, so saving the same place twice does not add it twice.
+    init(_ place: Place) {
+        if let catalogPlace = place.catalogPlace {
+            self.init(catalogPlace)
+            return
+        }
+        self.init(
+            id: "map:\(place.name)@" + String(format: "%.5f,%.5f", place.latitude, place.longitude),
+            name: place.name,
+            category: place.category ?? .other,
+            address: place.address ?? "",
+            latitude: place.latitude,
+            longitude: place.longitude
+        )
+    }
+}

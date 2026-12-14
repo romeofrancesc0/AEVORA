@@ -1,9 +1,8 @@
 import Foundation
 
-/// Temporary list of places in Las Palmas de Gran Canaria (coordinates are approximate).
+/// Example places in Las Palmas de Gran Canaria for SwiftUI previews (coordinates are approximate).
 ///
-/// The Map tab does not provide real places yet, so collections use this list.
-/// Replace it with the real source once the map can supply places.
+/// The app itself takes its places from the catalog (`Resources/CatalogPlaces.json`) and from the map.
 enum SamplePlaces {
     static let all: [SavedPlace] = [
         SavedPlace(

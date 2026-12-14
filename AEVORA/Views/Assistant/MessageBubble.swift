@@ -34,7 +34,8 @@ struct MessageBubble: View {
 
     @ViewBuilder
     private var bubble: some View {
-        let content = Text(verbatim: message.text)
+        // The assistant writes Markdown. The user's own text is shown as typed.
+        let content = Text(isUser ? AttributedString(message.text) : ChatMarkdown.attributed(message.text))
             .font(.rounded(.body))
             .padding(.horizontal, 16)
             .padding(.vertical, 11)
@@ -58,7 +59,7 @@ struct MessageBubble: View {
         AppBackground()
         VStack(spacing: 12) {
             MessageBubble(message: ChatMessage(role: .user, text: "What can I visit near Plaza de España?"))
-            MessageBubble(message: ChatMessage(role: .assistant, text: "Parque San Telmo and Vegueta are both a short walk away."))
+            MessageBubble(message: ChatMessage(role: .assistant, text: "Two places a short walk away:\n\n* **Parque San Telmo**, a quiet park\n* **Vegueta**, the old town"))
         }
         .padding()
     }

@@ -3,6 +3,8 @@ import SwiftUI
 
 struct MapView: View {
     @State private var viewModel: MapViewModel
+    /// The place whose "Save" button was tapped. It opens the sheet with the collections.
+    @State private var placeToSave: Place?
 
     init() {
         self.init(viewModel: MapViewModel())
@@ -16,6 +18,8 @@ struct MapView: View {
         // The selection is for the places of Apple Maps. On iOS 17 it cannot also hold our own
         // markers, so they are buttons that open the card themselves.
         Map(position: $viewModel.cameraPosition, selection: $viewModel.selectedFeature) {
+            UserAnnotation()
+
             Annotation("Plaza de España", coordinate: MapViewModel.startCoordinate) {
                 markerButton(for: viewModel.startPlace, kind: .start)
             }
@@ -32,8 +36,12 @@ struct MapView: View {
                 }
             }
         }
-        .task { viewModel.loadCatalog() }
+        .task {
+            viewModel.loadCatalog()
+            await viewModel.showUserPosition()
+        }
         .mapControls {
+            MapUserLocationButton()
             MapCompass()
             MapScaleView()
         }
@@ -48,15 +56,24 @@ struct MapView: View {
             }
         }
         // A card instead of a sheet: a sheet would cover the tab bar.
-        .safeAreaInset(edge: .bottom) {
+        // An overlay, not a safe area inset: when the card grows, shrinks or closes,
+        // an inset would make the map lay itself out again on every frame and stutter.
+        .overlay(alignment: .bottom) {
             if let place = viewModel.selectedPlace {
                 PlaceDetailsCard(place: place) {
+                    placeToSave = place
+                } onClose: {
                     viewModel.closeDetails()
                 }
+                // A new place starts with a small card, even if the last one was pulled up.
+                .id(place.id)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
         .animation(.default, value: viewModel.selectedPlace)
+        .sheet(item: $placeToSave) { place in
+            SaveToCollectionSheet(viewModel: SaveToCollectionViewModel(place: SavedPlace(place)))
+        }
     }
 
     private func markerButton(for place: Place, kind: PlaceMarker.Kind) -> some View {

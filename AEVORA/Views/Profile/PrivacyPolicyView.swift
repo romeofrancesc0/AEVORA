@@ -12,6 +12,10 @@ struct PrivacyPolicyView: View {
                 Text("The app has no user accounts. You never need to sign up or give your name or email address.")
             }
 
+            Section("Your position") {
+                Text("The map asks for your position the first time you open it, to show where you are. It is used only while the app is open and the app does not save it. If you do not allow it, the map starts in Las Palmas de Gran Canaria.")
+            }
+
             Section("Map search") {
                 Text("When you search for a place, the text you type and the area of the map you are looking at are sent to Apple to find results. Apple handles this data under its own privacy policy.")
                 Text("When you tap a place on the map, the app asks Apple for its address.")
@@ -22,7 +26,7 @@ struct PrivacyPolicyView: View {
             }
 
             Section("Assistant") {
-                Text("The assistant is not connected yet. It answers with a sample reply, so your questions do not leave the phone. Conversations are kept only while the app is open.")
+                Text("The assistant runs on a computer of the AEVORA team, reached through a private, encrypted connection. To get an answer, your questions and the earlier messages of the conversation are sent there. They are not saved on that computer and are not used for anything else. On the phone, conversations are kept only while the app is open.")
                 Text("Dictation asks for access to the microphone and to speech recognition the first time you use it. Apple turns your voice into text and may receive the recording to do so. The app does not keep it.")
             }
 

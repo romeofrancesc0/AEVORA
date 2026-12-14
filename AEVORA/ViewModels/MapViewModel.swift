@@ -14,7 +14,7 @@ final class MapViewModel {
         case failed
     }
 
-    /// Plaza de España, Las Palmas de Gran Canaria.
+    /// Plaza de España, Las Palmas de Gran Canaria. The map opens here when the user's position is unknown.
     static let startCoordinate = CLLocationCoordinate2D(latitude: 28.13447, longitude: -15.43509)
 
     /// Used for the start point until the catalog is read, or if it cannot be read.
@@ -40,6 +40,7 @@ final class MapViewModel {
     /// The start point as a place, so its marker opens the details card like a search result.
     private(set) var startPlace = MapViewModel.plainStartPlace
 
+    /// Starts on Plaza de España and moves to the user as soon as their position is known.
     var cameraPosition: MapCameraPosition = .region(MapViewModel.startRegion)
 
     private(set) var searchState: SearchState = .idle
@@ -62,12 +63,17 @@ final class MapViewModel {
     private var addressTask: Task<Void, Never>?
     private let searcher: PlaceSearching
     private let catalog: PlaceCataloging
+    private let locationProvider: LocationProviding
+    private var didLocateUser = false
     private var catalogPins: [Place] = []
+
+    /// How much of the city the map shows when it opens, in metres.
+    private static let startSpanInMeters: Double = 1500
 
     private static let startRegion = MKCoordinateRegion(
         center: startCoordinate,
-        latitudinalMeters: 1500,
-        longitudinalMeters: 1500
+        latitudinalMeters: startSpanInMeters,
+        longitudinalMeters: startSpanInMeters
     )
 
     /// Smallest space kept around the results, in metres.
@@ -75,10 +81,28 @@ final class MapViewModel {
 
     init(
         searcher: PlaceSearching = MapKitPlaceSearcher(),
-        catalog: PlaceCataloging = BundledPlaceCatalog()
+        catalog: PlaceCataloging = BundledPlaceCatalog(),
+        locationProvider: LocationProviding? = nil
     ) {
         self.searcher = searcher
         self.catalog = catalog
+        self.locationProvider = locationProvider ?? CoreLocationProvider()
+    }
+
+    /// Moves the map to the user once, the first time the map appears.
+    /// Without their position the map stays on Plaza de España and keeps working.
+    func showUserPosition() async {
+        guard !didLocateUser else { return }
+        didLocateUser = true
+        guard let position = await locationProvider.currentPosition() else { return }
+        // Do not move the map away from the results of a search made in the meantime.
+        guard case .idle = searchState else { return }
+        let regionAroundUser = MKCoordinateRegion(
+            center: position,
+            latitudinalMeters: MapViewModel.startSpanInMeters,
+            longitudinalMeters: MapViewModel.startSpanInMeters
+        )
+        cameraPosition = .userLocation(fallback: .region(regionAroundUser))
     }
 
     /// The featured places of the catalog. They are shown until the user searches.
