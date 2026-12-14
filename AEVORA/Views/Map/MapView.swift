@@ -3,6 +3,8 @@ import SwiftUI
 
 struct MapView: View {
     @State private var viewModel: MapViewModel
+    /// The place whose "Save" button was tapped. It opens the sheet with the collections.
+    @State private var placeToSave: Place?
 
     init() {
         self.init(viewModel: MapViewModel())
@@ -51,12 +53,17 @@ struct MapView: View {
         .safeAreaInset(edge: .bottom) {
             if let place = viewModel.selectedPlace {
                 PlaceDetailsCard(place: place) {
+                    placeToSave = place
+                } onClose: {
                     viewModel.closeDetails()
                 }
                 .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
         .animation(.default, value: viewModel.selectedPlace)
+        .sheet(item: $placeToSave) { place in
+            SaveToCollectionSheet(viewModel: SaveToCollectionViewModel(place: SavedPlace(place)))
+        }
     }
 
     private func markerButton(for place: Place, kind: PlaceMarker.Kind) -> some View {

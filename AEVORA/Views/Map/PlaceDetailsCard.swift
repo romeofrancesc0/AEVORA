@@ -4,6 +4,7 @@ import SwiftUI
 /// It sits inside the Map tab, so the tab bar stays visible under it.
 struct PlaceDetailsCard: View {
     let place: Place
+    let onSave: () -> Void
     let onClose: () -> Void
 
     @Environment(\.themePalette) private var theme
@@ -40,6 +41,13 @@ struct PlaceDetailsCard: View {
                         .font(.subheadline)
                         .fixedSize(horizontal: false, vertical: true)
                 }
+
+                Button(action: onSave) {
+                    Label("Save", systemImage: "bookmark")
+                }
+                .buttonStyle(.appSecondary)
+                .accessibilityHint("Saves the place in one of your collections")
+                .padding(.top, 4)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
@@ -62,7 +70,7 @@ struct PlaceDetailsCard: View {
 #Preview {
     VStack {
         Spacer()
-        PlaceDetailsCard(place: PreviewPlaceSearcher.samplePlaces[0]) {}
+        PlaceDetailsCard(place: PreviewPlaceSearcher.samplePlaces[0]) {} onClose: {}
     }
     .background { AppBackground() }
 }
@@ -80,7 +88,7 @@ struct PlaceDetailsCard: View {
     )
     VStack {
         Spacer()
-        PlaceDetailsCard(place: Place(beach)) {}
+        PlaceDetailsCard(place: Place(beach)) {} onClose: {}
     }
     .background { AppBackground() }
 }
@@ -90,7 +98,7 @@ struct PlaceDetailsCard: View {
         Spacer()
         PlaceDetailsCard(
             place: Place(name: "Autoescuela Alcaravaneras", address: nil, latitude: 28.13, longitude: -15.43)
-        ) {}
+        ) {} onClose: {}
     }
     .background { AppBackground() }
     .preferredColorScheme(.dark)
