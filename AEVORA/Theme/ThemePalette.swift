@@ -100,7 +100,7 @@ extension ThemePalette {
 // MARK: - Environment
 
 private struct ThemePaletteKey: EnvironmentKey {
-    static let defaultValue = ThemePalette.ocean
+    static let defaultValue = ThemePalette.volcano
 }
 
 extension EnvironmentValues {
