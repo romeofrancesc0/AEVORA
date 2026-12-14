@@ -176,6 +176,9 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = AEVORA;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "AEVORA shows where you are on the map, so you can find the places around you.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "AEVORA uses the microphone only while you dictate a message to the assistant.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "AEVORA turns your voice into text when you dictate a message to the assistant.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -200,6 +203,9 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = AEVORA;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "AEVORA shows where you are on the map, so you can find the places around you.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "AEVORA uses the microphone only while you dictate a message to the assistant.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "AEVORA turns your voice into text when you dictate a message to the assistant.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
