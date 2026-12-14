@@ -8,20 +8,6 @@ DerivedData/
 build/
 *.xcscmblueprint
 
-# LaTeX build files of the report
-*.aux
-*.bbl
-*.bcf
-*.blg
-*.fdb_latexmk
-*.fls
-*.log
-*.out
-*.run.xml
-*.synctex.gz
-*.toc
-report/*.pdf
-
 # Personal AI preferences (not shared)
 CLAUDE.local.md
 
