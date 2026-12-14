@@ -11,6 +11,21 @@ AEVORA is an iPhone app for tourists in Las Palmas de Gran Canaria. It is a univ
 
 The app is in English and can be switched in Profile to Italian, French, Croatian, German or Spanish.
 
+## Team and contributions
+
+Group name: **AEVORA'S TEAM**. Each of us owns two tabs and reviews the pull requests of the other.
+
+**Francesco Romeo**
+- Collection: collections of saved places, cover photos, category filter and the place page.
+- Assistant: chat screen, ready-made questions, voice dictation, session history and the connection to the language model on the PC (Ollama through Tailscale).
+- Shared: the three color themes, the shared design system and its use in every tab, the app icon and the launch intro, the unit test target and the first tests.
+- Map, agreed with Marko and reviewed by him: the catalog of our 18 places with their descriptions, the featured places on the map, saving a place to a collection, opening the map on the user's position and the longer place description.
+
+**Marko Jelčić**
+- Map: the place search bar and its results, the place details card and opening the card when tapping any place on the map.
+- Profile: the settings screen, About, appearance (mode and theme), the language picker and the privacy policy.
+- Shared: the String Catalog in the five languages, showing the whole app in the chosen language, and the first README.
+
 ## Build and run
 
 Requires Xcode 27 and iOS 17 or newer. Open `AEVORA.xcodeproj`, choose an iPhone simulator and press Run, or:
