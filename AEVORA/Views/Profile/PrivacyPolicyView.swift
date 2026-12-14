@@ -12,6 +12,10 @@ struct PrivacyPolicyView: View {
                 Text("The app has no user accounts. You never need to sign up or give your name or email address.")
             }
 
+            Section("Your position") {
+                Text("The map asks for your position the first time you open it, to show where you are. It is used only while the app is open and the app does not save it. If you do not allow it, the map starts in Las Palmas de Gran Canaria.")
+            }
+
             Section("Map search") {
                 Text("When you search for a place, the text you type and the area of the map you are looking at are sent to Apple to find results. Apple handles this data under its own privacy policy.")
                 Text("When you tap a place on the map, the app asks Apple for its address.")

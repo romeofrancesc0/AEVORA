@@ -14,6 +14,7 @@ struct PlaceDetailView: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.themePalette) private var theme
+    @Environment(\.locale) private var locale
 
     var body: some View {
         Group {
@@ -33,6 +34,10 @@ struct PlaceDetailView: View {
             VStack(spacing: 16) {
                 map(for: place)
                 info(for: place)
+
+                if let catalogPlace = viewModel.catalogPlace(id: place.id) {
+                    about(catalogPlace)
+                }
 
                 VStack(spacing: 12) {
                     if let url = place.mapsURL {
@@ -80,6 +85,25 @@ struct PlaceDetailView: View {
         .padding(18)
         .appCard()
         .accessibilityElement(children: .combine)
+    }
+
+    /// The descriptions of a catalog place, in the app language.
+    private func about(_ catalogPlace: CatalogPlace) -> some View {
+        let language = AppLanguage(locale)
+        return VStack(alignment: .leading, spacing: 10) {
+            Text("About this place")
+                .font(.rounded(.headline, weight: .bold))
+
+            Text(verbatim: catalogPlace.summary(in: language))
+                .font(.body.weight(.medium))
+
+            Text(verbatim: catalogPlace.details(in: language))
+                .font(.body)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(18)
+        .appCard()
     }
 
     private func map(for place: SavedPlace) -> some View {

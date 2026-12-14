@@ -18,6 +18,8 @@ struct MapView: View {
         // The selection is for the places of Apple Maps. On iOS 17 it cannot also hold our own
         // markers, so they are buttons that open the card themselves.
         Map(position: $viewModel.cameraPosition, selection: $viewModel.selectedFeature) {
+            UserAnnotation()
+
             Annotation("Plaza de España", coordinate: MapViewModel.startCoordinate) {
                 markerButton(for: viewModel.startPlace, kind: .start)
             }
@@ -34,8 +36,12 @@ struct MapView: View {
                 }
             }
         }
-        .task { viewModel.loadCatalog() }
+        .task {
+            viewModel.loadCatalog()
+            await viewModel.showUserPosition()
+        }
         .mapControls {
+            MapUserLocationButton()
             MapCompass()
             MapScaleView()
         }
@@ -57,6 +63,8 @@ struct MapView: View {
                 } onClose: {
                     viewModel.closeDetails()
                 }
+                // A new place starts with a small card, even if the last one was pulled up.
+                .id(place.id)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
