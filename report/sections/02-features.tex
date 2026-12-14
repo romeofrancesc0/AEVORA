@@ -6,21 +6,25 @@ L'app è organizzata in quattro sezioni, raggiungibili da una barra in basso
 (\emph{tab bar}). Ogni sezione ha un compito preciso
 (Tabella~\ref{tab:tabs}).
 
-\begin{table}[h]
+\begin{table}[htbp]
   \centering
-  \begin{tabularx}{\linewidth}{@{}l X l@{}}
+  \begin{tabularx}{\linewidth}{@{}l X@{}}
     \toprule
-    \textbf{Sezione} & \textbf{Funzione} & \textbf{Responsabile} \\
+    \textbf{Sezione} & \textbf{Funzione} \\
     \midrule
-    Map        & Mappa della città, luoghi selezionati e ricerca & Marko \\
-    Collection & Liste personali di luoghi salvate sul telefono & Francesco \\
-    Assistant  & Chat con un assistente per turisti & Francesco \\
-    Profile    & Lingua, aspetto, informazioni e privacy & Marko \\
+    Map        & Mappa della città, luoghi selezionati e ricerca \\
+    Collection & Liste personali di luoghi salvate sul telefono \\
+    Assistant  & Chat con un assistente per turisti \\
+    Profile    & Lingua, aspetto, informazioni e privacy \\
     \bottomrule
   \end{tabularx}
   \caption{Le quattro sezioni dell'app.}
   \label{tab:tabs}
 \end{table}
+
+\paragraph{Intro.} All'apertura dell'app una breve animazione costruisce
+l'icona: la colonna si ricompone pezzo per pezzo e l'aereo entra in volo, poi
+l'app mostra la mappa.
 
 \paragraph{Map.} La mappa si apre sulla posizione dell'utente; se l'utente non
 concede il permesso, si apre su Plaza de España. Mostra i luoghi principali del

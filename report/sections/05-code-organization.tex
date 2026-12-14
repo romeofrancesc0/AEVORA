@@ -11,6 +11,7 @@ AEVORA/
 |-- AEVORAApp.swift       entry point: theme, mode and language
 |-- Views/                one folder per tab
 |   |-- Map/  Collection/  Assistant/  Profile/
+|   |-- Intro/            animation at launch
 |   `-- RootTabView.swift  the tab bar
 |-- ViewModels/           one ViewModel per main screen
 |-- Models/               data structs
@@ -39,14 +40,13 @@ vedere in Xcode senza avviare l'app.
 
 \subsection{Divisione del lavoro}
 
-Il lavoro è diviso per sezioni: Francesco è responsabile di Collection e
-Assistant, Marko di Map e Profile (Tabella~\ref{tab:tabs}). I file condivisi,
+Il lavoro è diviso per sezioni: ognuna delle quattro sezioni dell'app ha un
+responsabile, che ne cura il codice. I file condivisi,
 come la tab bar, il punto di ingresso dell'app, il progetto Xcode, il design
 system e il catalogo delle stringhe, si modificano solo in rami dedicati e dopo
 averlo comunicato all'altro. Le modifiche nell'area dell'altro sono possibili, ma
-solo dopo averle concordate e con la sua revisione: per esempio il catalogo dei
-luoghi e il salvataggio dalla mappa sono stati sviluppati da Francesco nell'area
-di Marko, che li ha approvati.
+solo dopo averle concordate e con la revisione del responsabile. Il dettaglio dei
+contributi individuali è riportato nel file README del progetto.
 
 \subsection{Il catalogo dei luoghi}
 

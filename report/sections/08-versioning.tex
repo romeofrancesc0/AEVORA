@@ -2,7 +2,8 @@
 \section{Versionamento e collaborazione}
 \label{sec:versioning}
 
-Il codice è versionato con Git e ospitato su GitHub. Fin dall'inizio abbiamo
+Il codice è versionato con Git, in un repository remoto condiviso. Fin
+dall'inizio abbiamo
 scritto le regole di lavoro in un file del repository (\texttt{CLAUDE.md}), unica
 fonte delle regole per entrambi. Il file è versionato come il codice: anche le
 modifiche alle regole passano da un ramo e da una pull request.
@@ -13,7 +14,7 @@ Il ramo \texttt{main} deve sempre compilare e funzionare, e nessuno vi lavora
 direttamente. Ogni modifica nasce in un ramo breve, con un nome che dice di che
 cosa si tratta (Tabella~\ref{tab:branches}).
 
-\begin{table}[h]
+\begin{table}[htbp]
   \centering
   \begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X r@{}}
     \toprule
@@ -22,7 +23,7 @@ cosa si tratta (Tabella~\ref{tab:branches}).
     \texttt{section/<nome>}         & lavoro su una sezione dell'app, per esempio
                                       \texttt{section/map-place-search} & 23 \\
     \texttt{shared/<argomento>}     & file comuni: tab bar, progetto, design
-                                      system, documentazione & 12 \\
+                                      system, documentazione & 13 \\
     \texttt{fix/<sezione>-<argomento>} & correzione di un errore & 6 \\
     \bottomrule
   \end{tabularx}
@@ -49,11 +50,11 @@ parte dell'app interessata (\texttt{map}, \texttt{collection},
 \texttt{project}); il riassunto è all'imperativo e non supera i 72 caratteri.
 Un messaggio uniforme rende la storia leggibile e permette di capire a colpo
 d'occhio dove è cambiato qualcosa.
-% TODO: refresh the numbers before the final version.
-Tra il 17 novembre e il 14 dicembre 2026 il ramo \texttt{main} ha raccolto 105
-commit (esclusi quelli di unione): 70 nuove funzionalità, 19 correzioni e il
+Tra il 17 novembre e il 14 dicembre 2026 il ramo \texttt{main} ha raccolto 108
+commit (esclusi quelli di unione): 73 nuove funzionalità, 19 correzioni e il
 resto tra documentazione, test, stile e riorganizzazione del codice. Tutti
-seguono la convenzione, tranne il commit iniziale creato da GitHub.
+seguono la convenzione, tranne il primo, creato automaticamente alla nascita
+del repository.
 
 \subsection{Pull request e revisione}
 
@@ -80,17 +81,18 @@ precedente; anche qui l'errore è stato corretto prima dell'unione. In altri cas
 due PR che facevano lo stesso lavoro sono state chiuse a favore di una sola, per
 non duplicare il codice.
 
-% TODO (Francesco, Marko): explain why some pull requests were merged without a
-% formal review on GitHub, or remove the numbers below.
-In tutto sono state aperte 41 PR: 39 unite e 2 chiuse senza unione. Delle PR
-unite, 24 hanno una revisione formale registrata su GitHub.
-\todo{spiegare come sono state controllate le altre 15}
+In tutto sono state aperte 42 PR: 40 unite e 2 chiuse senza unione.
 
 \subsection{Comunicazione tra noi}
 
 Oltre alle regole scritte, ci siamo coordinati così:
 
 \begin{itemize}
+  \item \textbf{Canali.} Per il coordinamento quotidiano usiamo WhatsApp: chi
+    sta lavorando su cosa, l'annuncio delle modifiche ai file condivisi e i dubbi
+    veloci. Le pull request seguono invece la posta elettronica (Gmail): le
+    notifiche di apertura, commento e approvazione arrivano per email, così
+    nessuna richiesta di revisione resta in sospeso.
   \item \textbf{Proprietà delle aree.} Ognuno lavora nelle proprie sezioni; per
     modificare l'area dell'altro si chiede prima, e la PR viene rivista dal
     responsabile dell'area.
@@ -102,13 +104,13 @@ Oltre alle regole scritte, ci siamo coordinati così:
     di revisione riportano come è stata provata la modifica.
 \end{itemize}
 
-\todo{aggiungere i canali usati per comunicare (chat, chiamate, incontri) e con
-che frequenza}
-
 \subsection{Uso di assistenti AI}
 
 Durante lo sviluppo abbiamo usato anche assistenti di programmazione basati su
-AI. Per questo il file delle regole vale sia per noi sia per questi strumenti, e
+AI, e li consideriamo una parte essenziale del lavoro: rendono lo sviluppo di
+un'app molto più veloce, perché riducono il tempo speso sulle parti ripetitive, e
+permettono al gruppo di concentrarsi sui dettagli più importanti, come le scelte
+di architettura, l'esperienza d'uso e la revisione. Proprio per questo il file delle regole vale sia per noi sia per questi strumenti, e
 contiene regole specifiche: un assistente non può fare commit né push da solo,
 ma deve mostrare il messaggio e l'elenco dei file e attendere un ``sì''
 esplicito, separato per il commit e per il push. Ogni commit porta il nome della

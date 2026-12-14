@@ -20,7 +20,7 @@ in livelli con compiti separati (Figura~\ref{fig:mvvm}):
     da un \emph{protocollo} Swift.
 \end{itemize}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
   \centering
   \begin{tikzpicture}[node distance=1.2cm and 1.6cm]
     \node[box] (view) {\textbf{View}\\ \small SwiftUI};
@@ -89,7 +89,7 @@ di Xcode la sostituiamo con una finta, che risponde con dati fissi
 schermate anche senza rete, senza permesso di posizione o con il PC
 dell'assistente spento.
 
-\begin{table}[h]
+\begin{table}[htbp]
   \centering
   \small
   \begin{tabularx}{\linewidth}{@{}l l X@{}}
@@ -112,7 +112,7 @@ dell'assistente spento.
 \subsection{Test automatici}
 
 I test usano Swift Testing, il framework di test di Apple, e si trovano nel
-target \texttt{AEVORATests}. Sono 81 test, concentrati sulla logica: i
+target \texttt{AEVORATests}. Sono 95 test, concentrati sulla logica: i
 ViewModel della mappa e delle collezioni, la lettura del catalogo, la
 costruzione delle richieste all'assistente e la lettura delle sue risposte. Grazie
 ai protocolli, i test usano servizi finti: per esempio un archivio che si può
